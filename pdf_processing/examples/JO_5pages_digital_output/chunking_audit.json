@@ -1,0 +1,52 @@
+{
+  "quality": "DRAFT — OCR and visual structure require source review",
+  "pages_processed": [
+    1,
+    5
+  ],
+  "chunk_count": 9,
+  "warnings": [
+    {
+      "type": "downgraded_to_body_text",
+      "severity": "info",
+      "line_id": "p0001_l0004",
+      "details": [
+        "No line-initial enumerator; likely continuation"
+      ]
+    },
+    {
+      "type": "downgraded_to_body_text",
+      "severity": "info",
+      "line_id": "p0001_l0006",
+      "details": [
+        "No line-initial enumerator; likely continuation"
+      ]
+    },
+    {
+      "type": "downgraded_to_body_text",
+      "severity": "info",
+      "line_id": "p0005_l0002",
+      "details": [
+        "No line-initial enumerator; likely continuation"
+      ]
+    },
+    {
+      "type": "structure_review",
+      "severity": "medium",
+      "message": "p0001_l0002: Invalid retrospective scope evidence; omitted"
+    },
+    {
+      "type": "structure_review",
+      "severity": "medium",
+      "message": "p0003_l0017: Invalid retrospective scope evidence; omitted"
+    },
+    {
+      "type": "inferred_retrospective_container_scope",
+      "severity": "medium",
+      "container_line_id": "p0003_l0017",
+      "unit_heading_line_id": "p0003_l0016",
+      "message": "Container appears after a unit heading and before its body; visually verify"
+    }
+  ],
+  "preamble": []
+}

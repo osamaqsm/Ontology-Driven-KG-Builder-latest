@@ -1,0 +1,85 @@
+{
+  "schema": "pdf-page-routing-v1",
+  "preference": "auto",
+  "pdf_sha256": "0c3b8a897381318e3cb22deb49801e8ebebc7d52b00c117b27bc4ccf58ad3322",
+  "pages": [
+    {
+      "page_number": 1,
+      "route": "digital",
+      "recommendation": "digital",
+      "reason_codes": [],
+      "review_flags": [
+        "ambiguous_reading_order"
+      ],
+      "indicators": {
+        "meaningful_characters": 669,
+        "visible_characters": 706,
+        "unsafe_unicode_chars": 0,
+        "control_chars": 0,
+        "raster_coverage_upper_bound": 0.0,
+        "singleton_word_fraction": 0.0
+      }
+    },
+    {
+      "page_number": 2,
+      "route": "digital",
+      "recommendation": "digital",
+      "reason_codes": [],
+      "review_flags": [],
+      "indicators": {
+        "meaningful_characters": 1011,
+        "visible_characters": 1057,
+        "unsafe_unicode_chars": 0,
+        "control_chars": 0,
+        "raster_coverage_upper_bound": 0.0,
+        "singleton_word_fraction": 0.0
+      }
+    },
+    {
+      "page_number": 3,
+      "route": "digital",
+      "recommendation": "digital",
+      "reason_codes": [],
+      "review_flags": [],
+      "indicators": {
+        "meaningful_characters": 789,
+        "visible_characters": 817,
+        "unsafe_unicode_chars": 0,
+        "control_chars": 0,
+        "raster_coverage_upper_bound": 0.0,
+        "singleton_word_fraction": 0.011
+      }
+    },
+    {
+      "page_number": 4,
+      "route": "digital",
+      "recommendation": "digital",
+      "reason_codes": [],
+      "review_flags": [],
+      "indicators": {
+        "meaningful_characters": 879,
+        "visible_characters": 900,
+        "unsafe_unicode_chars": 0,
+        "control_chars": 0,
+        "raster_coverage_upper_bound": 0.0,
+        "singleton_word_fraction": 0.0105
+      }
+    },
+    {
+      "page_number": 5,
+      "route": "digital",
+      "recommendation": "digital",
+      "reason_codes": [],
+      "review_flags": [],
+      "indicators": {
+        "meaningful_characters": 145,
+        "visible_characters": 149,
+        "unsafe_unicode_chars": 0,
+        "control_chars": 0,
+        "raster_coverage_upper_bound": 0.0,
+        "singleton_word_fraction": 0.0
+      }
+    }
+  ],
+  "errors": []
+}

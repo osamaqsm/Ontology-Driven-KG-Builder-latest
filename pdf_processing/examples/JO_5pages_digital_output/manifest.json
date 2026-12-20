@@ -1,0 +1,15 @@
+{
+  "schema": "dual-path-pdf-chunking-v1",
+  "pdf_sha256": "0c3b8a897381318e3cb22deb49801e8ebebc7d52b00c117b27bc4ccf58ad3322",
+  "extraction": "auto",
+  "digital_extractor": "baseline-v1",
+  "extraction_source_sha256": "180c8530ed766ed5f80671e8faace3000b7ed8b2df9cfa745bb1e8105c684de2",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "ocr_batch_size": 3,
+  "structure_batch_size": 2,
+  "max_pages": null,
+  "dpi": 200,
+  "ocr_prompt_sha256": "64ecc5153adad99bb7d9875e592d89d4f1e54fd52a869dd18fd498210584301a",
+  "structure_prompt_sha256": "10557fb53022a5d8c3896382d0ab17e46963567087e036cd5343fd87b5da71c1"
+}

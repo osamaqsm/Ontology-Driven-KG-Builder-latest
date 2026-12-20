@@ -1,0 +1,1920 @@
+[
+  {
+    "chunk_id": "unit_0001",
+    "unit_label": "المادة 1",
+    "unit_type": "article",
+    "unit_identifier": "1",
+    "article_number": 1,
+    "article_label": "المادة 1",
+    "heading_line_id": "p0001_l0003",
+    "container_path": [
+      {
+        "id": "container_0001",
+        "label": "الفصل الاول",
+        "title": null,
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الاول",
+    "chapter_title": null,
+    "text": "المادة 1\nيسمى هذا القانون (قانون العمل لسنة 1996) ويعمل به بعد مرور ستين يوما على تاريخ نشره في الجريدة الرسمية.",
+    "char_count": 112,
+    "source_pages": [
+      1
+    ],
+    "start_page": 1,
+    "end_page": 1,
+    "source_spans": [
+      {
+        "page": 1,
+        "start_line": 3,
+        "end_line": 4
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0001_l0003",
+        "page": 1,
+        "line_index": 3,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0001_l0004",
+        "page": 1,
+        "line_index": 4,
+        "char_start": 0,
+        "char_end": 103
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [],
+    "subitem_markers": [],
+    "outline": []
+  },
+  {
+    "chunk_id": "unit_0002",
+    "unit_label": "المادة 2",
+    "unit_type": "article",
+    "unit_identifier": "2",
+    "article_number": 2,
+    "article_label": "المادة 2",
+    "heading_line_id": "p0001_l0005",
+    "container_path": [
+      {
+        "id": "container_0001",
+        "label": "الفصل الاول",
+        "title": null,
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الاول",
+    "chapter_title": null,
+    "text": "المادة 2\nيكون للكلمات والعبارات التالية حيثما وردت في هذا القانون المعاني المخصصة لها ادناه ما لم تدل القرينة على غير ذلك:\nالوزارة ​: وزارة العمل.\nالوزير ​: وزير العمل.\nالامين العام ​: الامين العام للوزارة.\nصاحب العمل\n​: كل شخص طبيعي او معنوي يستخدم باي صفة كانت ًشخصا او اكثر مقابل اجر.\nنقابة اصحاب العمل ​: الهيئة التي تمثل اصحاب العمل.\nالعامل ​: كل شخص ًذكرا كان او انثى يؤدي ًعملا لقاء اجر ويكون ًتابعا لصاحب العمل وتحت امرته\n​ويشمل ذلك الاحداث ومن كان قيد التجربة او التاهيل.\nالعمل ​: كل جهد فكري او جسماني يبذله العامل لقاء اجر سواء كان بشكل دائم او عرضي او مؤقت او\n​\n.موسمي\nالعمل العرضي ​: العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة اشهر.\nالعمل المؤقت ​: العمل الذي تقتضي طبيعة انجازه مدة محدودة.\nالعمل الموسمي ​: العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة اشهر.\nعقد العمل الجماعي ​: اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل او نقابة اصحاب العمل من جهة\n​ومجموعة عمال او النقابة من جهة اخرى.\nعقد العمل ​: اتفاق شفهي او كتابي صريح او ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت\n​اشرافه او ادارته مقابل اجر ويكون عقد العمل لمدة محدودة او غير محدودة او لعمل معين او غير\n​ معين.\nالاجر ​: كل ما يستحقه العامل لقاء عمله نقدا او ًعينا ًمضافا اليه سائر الاستحقاقات الاخرى ايا كان نوعها\n​اذا نص القانون او عقد العمل او النظام الداخلي او استقر التعامل على دفعها باستثناء الاجور\n​المستحقة عن العمل الاضافي.\nالحدث ​: كل شخص ًذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة عشرة.\nالمؤسسة ​: الجهة التي تقدم خدمات او تعمل في انتاج السلع او توزيعها.\nالمرجع الطبي ​: الطبيب المعتمد او اللجنة الطبية المعتمدة من الوزير.\nالمرض المهني ​: الاصابة باحد الامراض الصناعية المبينة في الجدول رقم (1) او الاصابة باي من الاصابات\n​المهنية المبينة في الجدول رقم (2) الملحقين بهذا القانون.\nاصابة العمل ​: اصابة العامل نتيجة حادث اثناء تادية العمل او بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل اثناء ذهابه لمباشرة\nعمله او عودته منه.\nالمستحق ​: المنتفع او المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول به.\nالنقابة​\n: تنظيم مهني عمالي يشكل وفق احكام هذا\n.القانون\nالهيئة الادارية ​: الهيئة الادارية للنقابة.\nالنزاع العمالي الجماعي : كل خلاف ينشا بين مجموعة من العمال او النقابة من جهة وبين صاحب عمل او نقابة اصحاب\n​العمل من جهة اخرى حول تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.",
+    "char_count": 2250,
+    "source_pages": [
+      1,
+      2,
+      3
+    ],
+    "start_page": 1,
+    "end_page": 3,
+    "source_spans": [
+      {
+        "page": 1,
+        "start_line": 5,
+        "end_line": 20
+      },
+      {
+        "page": 2,
+        "start_line": 1,
+        "end_line": 21
+      },
+      {
+        "page": 3,
+        "start_line": 1,
+        "end_line": 3
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0001_l0005",
+        "page": 1,
+        "line_index": 5,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0001_l0006",
+        "page": 1,
+        "line_index": 6,
+        "char_start": 0,
+        "char_end": 113
+      },
+      {
+        "source_line_id": "p0001_l0007",
+        "page": 1,
+        "line_index": 7,
+        "char_start": 0,
+        "char_end": 23
+      },
+      {
+        "source_line_id": "p0001_l0008",
+        "page": 1,
+        "line_index": 8,
+        "char_start": 0,
+        "char_end": 21
+      },
+      {
+        "source_line_id": "p0001_l0009",
+        "page": 1,
+        "line_index": 9,
+        "char_start": 0,
+        "char_end": 37
+      },
+      {
+        "source_line_id": "p0001_l0010",
+        "page": 1,
+        "line_index": 10,
+        "char_start": 0,
+        "char_end": 10
+      },
+      {
+        "source_line_id": "p0001_l0011",
+        "page": 1,
+        "line_index": 11,
+        "char_start": 0,
+        "char_end": 69
+      },
+      {
+        "source_line_id": "p0001_l0012",
+        "page": 1,
+        "line_index": 12,
+        "char_start": 0,
+        "char_end": 50
+      },
+      {
+        "source_line_id": "p0001_l0013",
+        "page": 1,
+        "line_index": 13,
+        "char_start": 0,
+        "char_end": 90
+      },
+      {
+        "source_line_id": "p0001_l0014",
+        "page": 1,
+        "line_index": 14,
+        "char_start": 0,
+        "char_end": 50
+      },
+      {
+        "source_line_id": "p0001_l0015",
+        "page": 1,
+        "line_index": 15,
+        "char_start": 0,
+        "char_end": 90
+      },
+      {
+        "source_line_id": "p0001_l0016",
+        "page": 1,
+        "line_index": 16,
+        "char_start": 0,
+        "char_end": 1
+      },
+      {
+        "source_line_id": "p0001_l0018",
+        "page": 1,
+        "line_index": 18,
+        "char_start": 0,
+        "char_end": 6
+      },
+      {
+        "source_line_id": "p0001_l0019",
+        "page": 1,
+        "line_index": 19,
+        "char_start": 0,
+        "char_end": 83
+      },
+      {
+        "source_line_id": "p0001_l0020",
+        "page": 1,
+        "line_index": 20,
+        "char_start": 0,
+        "char_end": 57
+      },
+      {
+        "source_line_id": "p0002_l0001",
+        "page": 2,
+        "line_index": 1,
+        "char_start": 0,
+        "char_end": 76
+      },
+      {
+        "source_line_id": "p0002_l0002",
+        "page": 2,
+        "line_index": 2,
+        "char_start": 0,
+        "char_end": 97
+      },
+      {
+        "source_line_id": "p0002_l0003",
+        "page": 2,
+        "line_index": 3,
+        "char_start": 0,
+        "char_end": 37
+      },
+      {
+        "source_line_id": "p0002_l0004",
+        "page": 2,
+        "line_index": 4,
+        "char_start": 0,
+        "char_end": 94
+      },
+      {
+        "source_line_id": "p0002_l0005",
+        "page": 2,
+        "line_index": 5,
+        "char_start": 0,
+        "char_end": 89
+      },
+      {
+        "source_line_id": "p0002_l0006",
+        "page": 2,
+        "line_index": 6,
+        "char_start": 0,
+        "char_end": 7
+      },
+      {
+        "source_line_id": "p0002_l0007",
+        "page": 2,
+        "line_index": 7,
+        "char_start": 0,
+        "char_end": 102
+      },
+      {
+        "source_line_id": "p0002_l0008",
+        "page": 2,
+        "line_index": 8,
+        "char_start": 0,
+        "char_end": 89
+      },
+      {
+        "source_line_id": "p0002_l0009",
+        "page": 2,
+        "line_index": 9,
+        "char_start": 0,
+        "char_end": 27
+      },
+      {
+        "source_line_id": "p0002_l0010",
+        "page": 2,
+        "line_index": 10,
+        "char_start": 0,
+        "char_end": 75
+      },
+      {
+        "source_line_id": "p0002_l0011",
+        "page": 2,
+        "line_index": 11,
+        "char_start": 0,
+        "char_end": 67
+      },
+      {
+        "source_line_id": "p0002_l0012",
+        "page": 2,
+        "line_index": 12,
+        "char_start": 0,
+        "char_end": 67
+      },
+      {
+        "source_line_id": "p0002_l0013",
+        "page": 2,
+        "line_index": 13,
+        "char_start": 0,
+        "char_end": 98
+      },
+      {
+        "source_line_id": "p0002_l0014",
+        "page": 2,
+        "line_index": 14,
+        "char_start": 0,
+        "char_end": 57
+      },
+      {
+        "source_line_id": "p0002_l0015",
+        "page": 2,
+        "line_index": 15,
+        "char_start": 0,
+        "char_end": 124
+      },
+      {
+        "source_line_id": "p0002_l0016",
+        "page": 2,
+        "line_index": 16,
+        "char_start": 0,
+        "char_end": 18
+      },
+      {
+        "source_line_id": "p0002_l0017",
+        "page": 2,
+        "line_index": 17,
+        "char_start": 0,
+        "char_end": 99
+      },
+      {
+        "source_line_id": "p0002_l0018",
+        "page": 2,
+        "line_index": 18,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0002_l0020",
+        "page": 2,
+        "line_index": 20,
+        "char_start": 0,
+        "char_end": 37
+      },
+      {
+        "source_line_id": "p0002_l0021",
+        "page": 2,
+        "line_index": 21,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0003_l0001",
+        "page": 3,
+        "line_index": 1,
+        "char_start": 0,
+        "char_end": 43
+      },
+      {
+        "source_line_id": "p0003_l0002",
+        "page": 3,
+        "line_index": 2,
+        "char_start": 0,
+        "char_end": 105
+      },
+      {
+        "source_line_id": "p0003_l0003",
+        "page": 3,
+        "line_index": 3,
+        "char_start": 0,
+        "char_end": 81
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [
+      {
+        "term": "الوزارة ​",
+        "label": "الوزارة ​",
+        "definition_text": "وزارة العمل.",
+        "line_id": "p0001_l0007",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "الوزارة ​: وزارة العمل.",
+        "own_text": "الوزارة ​: وزارة العمل.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 7,
+            "end_line": 7
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "الوزير ​",
+        "label": "الوزير ​",
+        "definition_text": "وزير العمل.",
+        "line_id": "p0001_l0008",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "الوزير ​: وزير العمل.",
+        "own_text": "الوزير ​: وزير العمل.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 8,
+            "end_line": 8
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "الامين العام ​",
+        "label": "الامين العام ​",
+        "definition_text": "الامين العام للوزارة.",
+        "line_id": "p0001_l0009",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "الامين العام ​: الامين العام للوزارة.",
+        "own_text": "الامين العام ​: الامين العام للوزارة.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 9,
+            "end_line": 9
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "صاحب العمل",
+        "label": "صاحب العمل",
+        "definition_text": "كل شخص طبيعي او معنوي يستخدم باي صفة كانت ًشخصا او اكثر مقابل اجر.",
+        "line_id": "p0001_l0010",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "صاحب العمل\n​: كل شخص طبيعي او معنوي يستخدم باي صفة كانت ًشخصا او اكثر مقابل اجر.",
+        "own_text": "صاحب العمل\n​: كل شخص طبيعي او معنوي يستخدم باي صفة كانت ًشخصا او اكثر مقابل اجر.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 10,
+            "end_line": 11
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "نقابة اصحاب العمل ​",
+        "label": "نقابة اصحاب العمل ​",
+        "definition_text": "الهيئة التي تمثل اصحاب العمل.",
+        "line_id": "p0001_l0012",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "نقابة اصحاب العمل ​: الهيئة التي تمثل اصحاب العمل.",
+        "own_text": "نقابة اصحاب العمل ​: الهيئة التي تمثل اصحاب العمل.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 12,
+            "end_line": 12
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "العامل ​",
+        "label": "العامل ​",
+        "definition_text": "كل شخص ًذكرا كان او انثى يؤدي ًعملا لقاء اجر ويكون ًتابعا لصاحب العمل وتحت امرته\n​ويشمل ذلك الاحداث ومن كان قيد التجربة او التاهيل.",
+        "line_id": "p0001_l0013",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "العامل ​: كل شخص ًذكرا كان او انثى يؤدي ًعملا لقاء اجر ويكون ًتابعا لصاحب العمل وتحت امرته\n​ويشمل ذلك الاحداث ومن كان قيد التجربة او التاهيل.",
+        "own_text": "العامل ​: كل شخص ًذكرا كان او انثى يؤدي ًعملا لقاء اجر ويكون ًتابعا لصاحب العمل وتحت امرته\n​ويشمل ذلك الاحداث ومن كان قيد التجربة او التاهيل.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 13,
+            "end_line": 14
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "العمل ​",
+        "label": "العمل ​",
+        "definition_text": "كل جهد فكري او جسماني يبذله العامل لقاء اجر سواء كان بشكل دائم او عرضي او مؤقت او\n​\n.موسمي",
+        "line_id": "p0001_l0015",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "العمل ​: كل جهد فكري او جسماني يبذله العامل لقاء اجر سواء كان بشكل دائم او عرضي او مؤقت او\n​\n.موسمي",
+        "own_text": "العمل ​: كل جهد فكري او جسماني يبذله العامل لقاء اجر سواء كان بشكل دائم او عرضي او مؤقت او\n​\n.موسمي",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 15,
+            "end_line": 18
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "العمل العرضي ​",
+        "label": "العمل العرضي ​",
+        "definition_text": "العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة اشهر.",
+        "line_id": "p0001_l0019",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "العمل العرضي ​: العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة اشهر.",
+        "own_text": "العمل العرضي ​: العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة اشهر.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 19,
+            "end_line": 19
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "العمل المؤقت ​",
+        "label": "العمل المؤقت ​",
+        "definition_text": "العمل الذي تقتضي طبيعة انجازه مدة محدودة.",
+        "line_id": "p0001_l0020",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "العمل المؤقت ​: العمل الذي تقتضي طبيعة انجازه مدة محدودة.",
+        "own_text": "العمل المؤقت ​: العمل الذي تقتضي طبيعة انجازه مدة محدودة.",
+        "source_pages": [
+          1
+        ],
+        "source_spans": [
+          {
+            "page": 1,
+            "start_line": 20,
+            "end_line": 20
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "العمل الموسمي ​",
+        "label": "العمل الموسمي ​",
+        "definition_text": "العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة اشهر.",
+        "line_id": "p0002_l0001",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "العمل الموسمي ​: العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة اشهر.",
+        "own_text": "العمل الموسمي ​: العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة اشهر.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 1,
+            "end_line": 1
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "عقد العمل الجماعي ​",
+        "label": "عقد العمل الجماعي ​",
+        "definition_text": "اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل او نقابة اصحاب العمل من جهة\n​ومجموعة عمال او النقابة من جهة اخرى.",
+        "line_id": "p0002_l0002",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "عقد العمل الجماعي ​: اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل او نقابة اصحاب العمل من جهة\n​ومجموعة عمال او النقابة من جهة اخرى.",
+        "own_text": "عقد العمل الجماعي ​: اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل او نقابة اصحاب العمل من جهة\n​ومجموعة عمال او النقابة من جهة اخرى.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 2,
+            "end_line": 3
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "عقد العمل ​",
+        "label": "عقد العمل ​",
+        "definition_text": "اتفاق شفهي او كتابي صريح او ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت\n​اشرافه او ادارته مقابل اجر ويكون عقد العمل لمدة محدودة او غير محدودة او لعمل معين او غير\n​ معين.",
+        "line_id": "p0002_l0004",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "عقد العمل ​: اتفاق شفهي او كتابي صريح او ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت\n​اشرافه او ادارته مقابل اجر ويكون عقد العمل لمدة محدودة او غير محدودة او لعمل معين او غير\n​ معين.",
+        "own_text": "عقد العمل ​: اتفاق شفهي او كتابي صريح او ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت\n​اشرافه او ادارته مقابل اجر ويكون عقد العمل لمدة محدودة او غير محدودة او لعمل معين او غير\n​ معين.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 4,
+            "end_line": 6
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "الاجر ​",
+        "label": "الاجر ​",
+        "definition_text": "كل ما يستحقه العامل لقاء عمله نقدا او ًعينا ًمضافا اليه سائر الاستحقاقات الاخرى ايا كان نوعها\n​اذا نص القانون او عقد العمل او النظام الداخلي او استقر التعامل على دفعها باستثناء الاجور\n​المستحقة عن العمل الاضافي.",
+        "line_id": "p0002_l0007",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "الاجر ​: كل ما يستحقه العامل لقاء عمله نقدا او ًعينا ًمضافا اليه سائر الاستحقاقات الاخرى ايا كان نوعها\n​اذا نص القانون او عقد العمل او النظام الداخلي او استقر التعامل على دفعها باستثناء الاجور\n​المستحقة عن العمل الاضافي.",
+        "own_text": "الاجر ​: كل ما يستحقه العامل لقاء عمله نقدا او ًعينا ًمضافا اليه سائر الاستحقاقات الاخرى ايا كان نوعها\n​اذا نص القانون او عقد العمل او النظام الداخلي او استقر التعامل على دفعها باستثناء الاجور\n​المستحقة عن العمل الاضافي.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 7,
+            "end_line": 9
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "الحدث ​",
+        "label": "الحدث ​",
+        "definition_text": "كل شخص ًذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة عشرة.",
+        "line_id": "p0002_l0010",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "الحدث ​: كل شخص ًذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة عشرة.",
+        "own_text": "الحدث ​: كل شخص ًذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة عشرة.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 10,
+            "end_line": 10
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "المؤسسة ​",
+        "label": "المؤسسة ​",
+        "definition_text": "الجهة التي تقدم خدمات او تعمل في انتاج السلع او توزيعها.",
+        "line_id": "p0002_l0011",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "المؤسسة ​: الجهة التي تقدم خدمات او تعمل في انتاج السلع او توزيعها.",
+        "own_text": "المؤسسة ​: الجهة التي تقدم خدمات او تعمل في انتاج السلع او توزيعها.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 11,
+            "end_line": 11
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "المرجع الطبي ​",
+        "label": "المرجع الطبي ​",
+        "definition_text": "الطبيب المعتمد او اللجنة الطبية المعتمدة من الوزير.",
+        "line_id": "p0002_l0012",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "المرجع الطبي ​: الطبيب المعتمد او اللجنة الطبية المعتمدة من الوزير.",
+        "own_text": "المرجع الطبي ​: الطبيب المعتمد او اللجنة الطبية المعتمدة من الوزير.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 12,
+            "end_line": 12
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "المرض المهني ​",
+        "label": "المرض المهني ​",
+        "definition_text": "الاصابة باحد الامراض الصناعية المبينة في الجدول رقم (1) او الاصابة باي من الاصابات\n​المهنية المبينة في الجدول رقم (2) الملحقين بهذا القانون.",
+        "line_id": "p0002_l0013",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "المرض المهني ​: الاصابة باحد الامراض الصناعية المبينة في الجدول رقم (1) او الاصابة باي من الاصابات\n​المهنية المبينة في الجدول رقم (2) الملحقين بهذا القانون.",
+        "own_text": "المرض المهني ​: الاصابة باحد الامراض الصناعية المبينة في الجدول رقم (1) او الاصابة باي من الاصابات\n​المهنية المبينة في الجدول رقم (2) الملحقين بهذا القانون.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 13,
+            "end_line": 14
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "اصابة العمل ​",
+        "label": "اصابة العمل ​",
+        "definition_text": "اصابة العامل نتيجة حادث اثناء تادية العمل او بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل اثناء ذهابه لمباشرة\nعمله او عودته منه.",
+        "line_id": "p0002_l0015",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "اصابة العمل ​: اصابة العامل نتيجة حادث اثناء تادية العمل او بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل اثناء ذهابه لمباشرة\nعمله او عودته منه.",
+        "own_text": "اصابة العمل ​: اصابة العامل نتيجة حادث اثناء تادية العمل او بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل اثناء ذهابه لمباشرة\nعمله او عودته منه.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 15,
+            "end_line": 16
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "المستحق ​",
+        "label": "المستحق ​",
+        "definition_text": "المنتفع او المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول به.",
+        "line_id": "p0002_l0017",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "المستحق ​: المنتفع او المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول به.",
+        "own_text": "المستحق ​: المنتفع او المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول به.",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 17,
+            "end_line": 17
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "النقابة​",
+        "label": "النقابة​",
+        "definition_text": "تنظيم مهني عمالي يشكل وفق احكام هذا\n.القانون",
+        "line_id": "p0002_l0018",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 3,
+        "children": [],
+        "text": "النقابة​\n: تنظيم مهني عمالي يشكل وفق احكام هذا\n.القانون",
+        "own_text": "النقابة​\n: تنظيم مهني عمالي يشكل وفق احكام هذا\n.القانون",
+        "source_pages": [
+          2
+        ],
+        "source_spans": [
+          {
+            "page": 2,
+            "start_line": 18,
+            "end_line": 21
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "الهيئة الادارية ​",
+        "label": "الهيئة الادارية ​",
+        "definition_text": "الهيئة الادارية للنقابة.",
+        "line_id": "p0003_l0001",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 1,
+        "children": [],
+        "text": "الهيئة الادارية ​: الهيئة الادارية للنقابة.",
+        "own_text": "الهيئة الادارية ​: الهيئة الادارية للنقابة.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 1,
+            "end_line": 1
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "term": "النزاع العمالي الجماعي",
+        "label": "النزاع العمالي الجماعي",
+        "definition_text": "كل خلاف ينشا بين مجموعة من العمال او النقابة من جهة وبين صاحب عمل او نقابة اصحاب\n​العمل من جهة اخرى حول تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.",
+        "line_id": "p0003_l0002",
+        "parent_line_id": "p0001_l0005",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 1,
+        "children": [],
+        "text": "النزاع العمالي الجماعي : كل خلاف ينشا بين مجموعة من العمال او النقابة من جهة وبين صاحب عمل او نقابة اصحاب\n​العمل من جهة اخرى حول تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.",
+        "own_text": "النزاع العمالي الجماعي : كل خلاف ينشا بين مجموعة من العمال او النقابة من جهة وبين صاحب عمل او نقابة اصحاب\n​العمل من جهة اخرى حول تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 2,
+            "end_line": 3
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      }
+    ],
+    "subitems": [],
+    "subitem_markers": [],
+    "outline": [
+      {
+        "line_id": "p0001_l0007",
+        "role": "definition",
+        "label": "الوزارة ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0008",
+        "role": "definition",
+        "label": "الوزير ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0009",
+        "role": "definition",
+        "label": "الامين العام ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0010",
+        "role": "definition",
+        "label": "صاحب العمل",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0012",
+        "role": "definition",
+        "label": "نقابة اصحاب العمل ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0013",
+        "role": "definition",
+        "label": "العامل ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0015",
+        "role": "definition",
+        "label": "العمل ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0019",
+        "role": "definition",
+        "label": "العمل العرضي ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0001_l0020",
+        "role": "definition",
+        "label": "العمل المؤقت ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0001",
+        "role": "definition",
+        "label": "العمل الموسمي ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0002",
+        "role": "definition",
+        "label": "عقد العمل الجماعي ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0004",
+        "role": "definition",
+        "label": "عقد العمل ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0007",
+        "role": "definition",
+        "label": "الاجر ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0010",
+        "role": "definition",
+        "label": "الحدث ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0011",
+        "role": "definition",
+        "label": "المؤسسة ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0012",
+        "role": "definition",
+        "label": "المرجع الطبي ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0013",
+        "role": "definition",
+        "label": "المرض المهني ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0015",
+        "role": "definition",
+        "label": "اصابة العمل ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0017",
+        "role": "definition",
+        "label": "المستحق ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0002_l0018",
+        "role": "definition",
+        "label": "النقابة​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0001",
+        "role": "definition",
+        "label": "الهيئة الادارية ​",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0002",
+        "role": "definition",
+        "label": "النزاع العمالي الجماعي",
+        "parent_line_id": "p0001_l0005",
+        "children": []
+      }
+    ]
+  },
+  {
+    "chunk_id": "unit_0003",
+    "unit_label": "المادة 3",
+    "unit_type": "Article",
+    "unit_identifier": "3",
+    "article_number": 3,
+    "article_label": "المادة 3",
+    "heading_line_id": "p0003_l0004",
+    "container_path": [
+      {
+        "id": "container_0001",
+        "label": "الفصل الاول",
+        "title": null,
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الاول",
+    "chapter_title": null,
+    "text": "المادة 3\nمع مراعاة احكام الفقرة (ج) من المادة (12) من هذا القانون تطبق احكام هذا القانون على جميع العمال واصحاب العمل باستثناء :\nأ . الموظفين العامين وموظفي البلديات.\nب. افراد عائلة صاحب العمل الذين يعملون في مشاريعه دون اجر.\nج. خدم المنازل وبستانييها وطهاتها ومن في حكمهم.\nد. عمال الزراعة عدا الذين يتم اخضاعهم لاي من احكام هذا القانون وتحدد فئاتهم والاحكام المتعلقة بهم بمقتضى نظام\n​يصدر لهذه الغاية .",
+    "char_count": 403,
+    "source_pages": [
+      3
+    ],
+    "start_page": 3,
+    "end_page": 3,
+    "source_spans": [
+      {
+        "page": 3,
+        "start_line": 4,
+        "end_line": 10
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0003_l0004",
+        "page": 3,
+        "line_index": 4,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0003_l0005",
+        "page": 3,
+        "line_index": 5,
+        "char_start": 0,
+        "char_end": 119
+      },
+      {
+        "source_line_id": "p0003_l0006",
+        "page": 3,
+        "line_index": 6,
+        "char_start": 0,
+        "char_end": 37
+      },
+      {
+        "source_line_id": "p0003_l0007",
+        "page": 3,
+        "line_index": 7,
+        "char_start": 0,
+        "char_end": 58
+      },
+      {
+        "source_line_id": "p0003_l0008",
+        "page": 3,
+        "line_index": 8,
+        "char_start": 0,
+        "char_end": 47
+      },
+      {
+        "source_line_id": "p0003_l0009",
+        "page": 3,
+        "line_index": 9,
+        "char_start": 0,
+        "char_end": 109
+      },
+      {
+        "source_line_id": "p0003_l0010",
+        "page": 3,
+        "line_index": 10,
+        "char_start": 0,
+        "char_end": 19
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [
+      {
+        "marker": "أ",
+        "label": "أ",
+        "line_id": "p0003_l0006",
+        "parent_line_id": "p0003_l0004",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "أ . الموظفين العامين وموظفي البلديات.",
+        "own_text": "أ . الموظفين العامين وموظفي البلديات.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 6,
+            "end_line": 6
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ب",
+        "label": "ب",
+        "line_id": "p0003_l0007",
+        "parent_line_id": "p0003_l0004",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "ب. افراد عائلة صاحب العمل الذين يعملون في مشاريعه دون اجر.",
+        "own_text": "ب. افراد عائلة صاحب العمل الذين يعملون في مشاريعه دون اجر.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 7,
+            "end_line": 7
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ج",
+        "label": "ج",
+        "line_id": "p0003_l0008",
+        "parent_line_id": "p0003_l0004",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "ج. خدم المنازل وبستانييها وطهاتها ومن في حكمهم.",
+        "own_text": "ج. خدم المنازل وبستانييها وطهاتها ومن في حكمهم.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 8,
+            "end_line": 8
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "د",
+        "label": "د",
+        "line_id": "p0003_l0009",
+        "parent_line_id": "p0003_l0004",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "د. عمال الزراعة عدا الذين يتم اخضاعهم لاي من احكام هذا القانون وتحدد فئاتهم والاحكام المتعلقة بهم بمقتضى نظام\n​يصدر لهذه الغاية .",
+        "own_text": "د. عمال الزراعة عدا الذين يتم اخضاعهم لاي من احكام هذا القانون وتحدد فئاتهم والاحكام المتعلقة بهم بمقتضى نظام\n​يصدر لهذه الغاية .",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 9,
+            "end_line": 10
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      }
+    ],
+    "subitem_markers": [
+      {
+        "page": 3,
+        "marker": "أ"
+      },
+      {
+        "page": 3,
+        "marker": "ب"
+      },
+      {
+        "page": 3,
+        "marker": "ج"
+      },
+      {
+        "page": 3,
+        "marker": "د"
+      }
+    ],
+    "outline": [
+      {
+        "line_id": "p0003_l0006",
+        "role": "subunit",
+        "label": "أ",
+        "parent_line_id": "p0003_l0004",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0007",
+        "role": "subunit",
+        "label": "ب",
+        "parent_line_id": "p0003_l0004",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0008",
+        "role": "subunit",
+        "label": "ج",
+        "parent_line_id": "p0003_l0004",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0009",
+        "role": "subunit",
+        "label": "د",
+        "parent_line_id": "p0003_l0004",
+        "children": []
+      }
+    ]
+  },
+  {
+    "chunk_id": "unit_0004",
+    "unit_label": "المادة 4",
+    "unit_type": "Article",
+    "unit_identifier": "4",
+    "article_number": 4,
+    "article_label": "المادة 4",
+    "heading_line_id": "p0003_l0011",
+    "container_path": [
+      {
+        "id": "container_0001",
+        "label": "الفصل الاول",
+        "title": null,
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الاول",
+    "chapter_title": null,
+    "text": "المادة 4\nأ . لا تؤثر احكام هذا القانون على اي حق من الحقوق التي يمنحها للعامل اي قانون آخر او عقد عمل او اتفاق او قرار اذا\n​كان اي منها يرتب للعامل ًحقوقا افضل من الحقوق المقررة له بموجب احكام هذا القانون.\nب. يعتبر ًباطلا كل شرط في عقد او اتفاق سواء ابرم قبل هذا القانون او بعده يتنازل بموجبه اي عامل عن اي حق من\n​الحقوق التي يمنحها اياه هذا القانون.",
+    "char_count": 350,
+    "source_pages": [
+      3
+    ],
+    "start_page": 3,
+    "end_page": 3,
+    "source_spans": [
+      {
+        "page": 3,
+        "start_line": 11,
+        "end_line": 15
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0003_l0011",
+        "page": 3,
+        "line_index": 11,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0003_l0012",
+        "page": 3,
+        "line_index": 12,
+        "char_start": 0,
+        "char_end": 113
+      },
+      {
+        "source_line_id": "p0003_l0013",
+        "page": 3,
+        "line_index": 13,
+        "char_start": 0,
+        "char_end": 82
+      },
+      {
+        "source_line_id": "p0003_l0014",
+        "page": 3,
+        "line_index": 14,
+        "char_start": 0,
+        "char_end": 106
+      },
+      {
+        "source_line_id": "p0003_l0015",
+        "page": 3,
+        "line_index": 15,
+        "char_start": 0,
+        "char_end": 37
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [
+      {
+        "marker": "أ",
+        "label": "أ",
+        "line_id": "p0003_l0012",
+        "parent_line_id": "p0003_l0011",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "أ . لا تؤثر احكام هذا القانون على اي حق من الحقوق التي يمنحها للعامل اي قانون آخر او عقد عمل او اتفاق او قرار اذا\n​كان اي منها يرتب للعامل ًحقوقا افضل من الحقوق المقررة له بموجب احكام هذا القانون.",
+        "own_text": "أ . لا تؤثر احكام هذا القانون على اي حق من الحقوق التي يمنحها للعامل اي قانون آخر او عقد عمل او اتفاق او قرار اذا\n​كان اي منها يرتب للعامل ًحقوقا افضل من الحقوق المقررة له بموجب احكام هذا القانون.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 12,
+            "end_line": 13
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ب",
+        "label": "ب",
+        "line_id": "p0003_l0014",
+        "parent_line_id": "p0003_l0011",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "ب. يعتبر ًباطلا كل شرط في عقد او اتفاق سواء ابرم قبل هذا القانون او بعده يتنازل بموجبه اي عامل عن اي حق من\n​الحقوق التي يمنحها اياه هذا القانون.",
+        "own_text": "ب. يعتبر ًباطلا كل شرط في عقد او اتفاق سواء ابرم قبل هذا القانون او بعده يتنازل بموجبه اي عامل عن اي حق من\n​الحقوق التي يمنحها اياه هذا القانون.",
+        "source_pages": [
+          3
+        ],
+        "source_spans": [
+          {
+            "page": 3,
+            "start_line": 14,
+            "end_line": 15
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      }
+    ],
+    "subitem_markers": [
+      {
+        "page": 3,
+        "marker": "أ"
+      },
+      {
+        "page": 3,
+        "marker": "ب"
+      }
+    ],
+    "outline": [
+      {
+        "line_id": "p0003_l0012",
+        "role": "subunit",
+        "label": "أ",
+        "parent_line_id": "p0003_l0011",
+        "children": []
+      },
+      {
+        "line_id": "p0003_l0014",
+        "role": "subunit",
+        "label": "ب",
+        "parent_line_id": "p0003_l0011",
+        "children": []
+      }
+    ]
+  },
+  {
+    "chunk_id": "unit_0005",
+    "unit_label": "المادة 5",
+    "unit_type": "Article",
+    "unit_identifier": "5",
+    "article_number": 5,
+    "article_label": "المادة 5",
+    "heading_line_id": "p0003_l0016",
+    "container_path": [
+      {
+        "id": "container_0002",
+        "label": "الفصل الثاني",
+        "title": "التفتيش على العمل",
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الثاني",
+    "chapter_title": "التفتيش على العمل",
+    "text": "المادة 5\nتتولى الوزارة القيام بمهام التفتيش ًتطبيقا لاحكام هذا القانون.",
+    "char_count": 71,
+    "source_pages": [
+      3,
+      4
+    ],
+    "start_page": 3,
+    "end_page": 4,
+    "source_spans": [
+      {
+        "page": 3,
+        "start_line": 16,
+        "end_line": 16
+      },
+      {
+        "page": 4,
+        "start_line": 2,
+        "end_line": 2
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0003_l0016",
+        "page": 3,
+        "line_index": 16,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0004_l0002",
+        "page": 4,
+        "line_index": 2,
+        "char_start": 0,
+        "char_end": 62
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [],
+    "subitem_markers": [],
+    "outline": []
+  },
+  {
+    "chunk_id": "unit_0006",
+    "unit_label": "المادة 6",
+    "unit_type": "Article",
+    "unit_identifier": "6",
+    "article_number": 6,
+    "article_label": "المادة 6",
+    "heading_line_id": "p0004_l0003",
+    "container_path": [
+      {
+        "id": "container_0002",
+        "label": "الفصل الثاني",
+        "title": "التفتيش على العمل",
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الثاني",
+    "chapter_title": "التفتيش على العمل",
+    "text": "المادة 6\nيترتب على كل من يتولى مهام التفتيش ان يوقع ًتصريحا ًمشفوعا بالقسم بان يؤدي عمله بامانة واخلاص وان لا يفشي الاسرار التي يطلع\nعليها بحكم عمله.",
+    "char_count": 149,
+    "source_pages": [
+      4
+    ],
+    "start_page": 4,
+    "end_page": 4,
+    "source_spans": [
+      {
+        "page": 4,
+        "start_line": 3,
+        "end_line": 5
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0004_l0003",
+        "page": 4,
+        "line_index": 3,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0004_l0004",
+        "page": 4,
+        "line_index": 4,
+        "char_start": 0,
+        "char_end": 123
+      },
+      {
+        "source_line_id": "p0004_l0005",
+        "page": 4,
+        "line_index": 5,
+        "char_start": 0,
+        "char_end": 16
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [],
+    "subitem_markers": [],
+    "outline": []
+  },
+  {
+    "chunk_id": "unit_0007",
+    "unit_label": "المادة 7",
+    "unit_type": "Article",
+    "unit_identifier": "7",
+    "article_number": 7,
+    "article_label": "المادة 7",
+    "heading_line_id": "p0004_l0006",
+    "container_path": [
+      {
+        "id": "container_0002",
+        "label": "الفصل الثاني",
+        "title": "التفتيش على العمل",
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الثاني",
+    "chapter_title": "التفتيش على العمل",
+    "text": "المادة 7\nتحدد مؤهلات مفتشي العمل ومهامهم وصلاحياتهم ومكافآتهم كما تحدد التزامات صاحب العمل تجاههم بموجب انظمة تصدر لهذه الغاية.",
+    "char_count": 127,
+    "source_pages": [
+      4
+    ],
+    "start_page": 4,
+    "end_page": 4,
+    "source_spans": [
+      {
+        "page": 4,
+        "start_line": 6,
+        "end_line": 7
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0004_l0006",
+        "page": 4,
+        "line_index": 6,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0004_l0007",
+        "page": 4,
+        "line_index": 7,
+        "char_start": 0,
+        "char_end": 118
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [],
+    "subitem_markers": [],
+    "outline": []
+  },
+  {
+    "chunk_id": "unit_0008",
+    "unit_label": "المادة 8",
+    "unit_type": "Article",
+    "unit_identifier": "8",
+    "article_number": 8,
+    "article_label": "المادة 8",
+    "heading_line_id": "p0004_l0008",
+    "container_path": [
+      {
+        "id": "container_0002",
+        "label": "الفصل الثاني",
+        "title": "التفتيش على العمل",
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الثاني",
+    "chapter_title": "التفتيش على العمل",
+    "text": "المادة 8\nعلى صاحب العمل او من ينوب عنه ما يلي :\nأ . ان يرسل ًاشعارا الى الوزارة او الى اي من مديرياتها في منطقة العمل يتضمن عدد العمال لديه وموقع عمل كل منهم\n​وطبيعة عمله وتاريخ مباشرته العمل واجره وذلك في الشهر الاول من كل سنة.\nب. ان يحتفظ في مؤسسته بالسجلات الواجب عليه الاحتفاظ بها بما في ذلك سجلات العمال والمتدربين منهم.",
+    "char_count": 325,
+    "source_pages": [
+      4
+    ],
+    "start_page": 4,
+    "end_page": 4,
+    "source_spans": [
+      {
+        "page": 4,
+        "start_line": 8,
+        "end_line": 12
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0004_l0008",
+        "page": 4,
+        "line_index": 8,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0004_l0009",
+        "page": 4,
+        "line_index": 9,
+        "char_start": 0,
+        "char_end": 38
+      },
+      {
+        "source_line_id": "p0004_l0010",
+        "page": 4,
+        "line_index": 10,
+        "char_start": 0,
+        "char_end": 109
+      },
+      {
+        "source_line_id": "p0004_l0011",
+        "page": 4,
+        "line_index": 11,
+        "char_start": 0,
+        "char_end": 70
+      },
+      {
+        "source_line_id": "p0004_l0012",
+        "page": 4,
+        "line_index": 12,
+        "char_start": 0,
+        "char_end": 96
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [
+      {
+        "marker": "أ",
+        "label": "أ",
+        "line_id": "p0004_l0010",
+        "parent_line_id": "p0004_l0008",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "أ . ان يرسل ًاشعارا الى الوزارة او الى اي من مديرياتها في منطقة العمل يتضمن عدد العمال لديه وموقع عمل كل منهم\n​وطبيعة عمله وتاريخ مباشرته العمل واجره وذلك في الشهر الاول من كل سنة.",
+        "own_text": "أ . ان يرسل ًاشعارا الى الوزارة او الى اي من مديرياتها في منطقة العمل يتضمن عدد العمال لديه وموقع عمل كل منهم\n​وطبيعة عمله وتاريخ مباشرته العمل واجره وذلك في الشهر الاول من كل سنة.",
+        "source_pages": [
+          4
+        ],
+        "source_spans": [
+          {
+            "page": 4,
+            "start_line": 10,
+            "end_line": 11
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ب",
+        "label": "ب",
+        "line_id": "p0004_l0012",
+        "parent_line_id": "p0004_l0008",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "ب. ان يحتفظ في مؤسسته بالسجلات الواجب عليه الاحتفاظ بها بما في ذلك سجلات العمال والمتدربين منهم.",
+        "own_text": "ب. ان يحتفظ في مؤسسته بالسجلات الواجب عليه الاحتفاظ بها بما في ذلك سجلات العمال والمتدربين منهم.",
+        "source_pages": [
+          4
+        ],
+        "source_spans": [
+          {
+            "page": 4,
+            "start_line": 12,
+            "end_line": 12
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      }
+    ],
+    "subitem_markers": [
+      {
+        "page": 4,
+        "marker": "أ"
+      },
+      {
+        "page": 4,
+        "marker": "ب"
+      }
+    ],
+    "outline": [
+      {
+        "line_id": "p0004_l0010",
+        "role": "subunit",
+        "label": "أ",
+        "parent_line_id": "p0004_l0008",
+        "children": []
+      },
+      {
+        "line_id": "p0004_l0012",
+        "role": "subunit",
+        "label": "ب",
+        "parent_line_id": "p0004_l0008",
+        "children": []
+      }
+    ]
+  },
+  {
+    "chunk_id": "unit_0009",
+    "unit_label": "المادة 9",
+    "unit_type": "Article",
+    "unit_identifier": "9",
+    "article_number": 9,
+    "article_label": "المادة 9",
+    "heading_line_id": "p0004_l0013",
+    "container_path": [
+      {
+        "id": "container_0002",
+        "label": "الفصل الثاني",
+        "title": "التفتيش على العمل",
+        "level": 1
+      }
+    ],
+    "chapter": "الفصل الثاني",
+    "chapter_title": "التفتيش على العمل",
+    "text": "المادة 9\nأ . يمارس مفتش العمل اثناء قيامه بوظيفته الصلاحيات المخولة لافراد الضابطة العدلية بموجب قانون اصول المحاكمات\n​الجزائية المعمول به ويعمل بالضبط الذي ينظمه في حدود وظيفته حتى يثبت غير ذلك.\nب. للمفتش الطلب من صاحب العمل ازالة المخالفة خلال مدة لا تزيد على سبعة ايام من تاريخ تبلغه ًانذارا ًخطيا بذلك وفي\n​حالة تخلفه فللوزير او من يفوضه ان يقرر اغلاق المؤسسة لحين ازالة المخالفة او صدور قرار المحكمة بشانها.\nج. تحكم المحكمة على المخالف بازالة المخالفة وبغرامة لا تقل عن خمسين ًدينارا ولا تزيد على خمسمائة دينار ولا يجوز\n​تخفيض الغرامة عن حدها الادنى لاي سبب من الاسباب التقديرية المخففة.",
+    "char_count": 592,
+    "source_pages": [
+      4,
+      5
+    ],
+    "start_page": 4,
+    "end_page": 5,
+    "source_spans": [
+      {
+        "page": 4,
+        "start_line": 13,
+        "end_line": 17
+      },
+      {
+        "page": 5,
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "source_segments": [
+      {
+        "source_line_id": "p0004_l0013",
+        "page": 4,
+        "line_index": 13,
+        "char_start": 0,
+        "char_end": 8
+      },
+      {
+        "source_line_id": "p0004_l0014",
+        "page": 4,
+        "line_index": 14,
+        "char_start": 0,
+        "char_end": 108
+      },
+      {
+        "source_line_id": "p0004_l0015",
+        "page": 4,
+        "line_index": 15,
+        "char_start": 0,
+        "char_end": 77
+      },
+      {
+        "source_line_id": "p0004_l0016",
+        "page": 4,
+        "line_index": 16,
+        "char_start": 0,
+        "char_end": 113
+      },
+      {
+        "source_line_id": "p0004_l0017",
+        "page": 4,
+        "line_index": 17,
+        "char_start": 0,
+        "char_end": 102
+      },
+      {
+        "source_line_id": "p0005_l0001",
+        "page": 5,
+        "line_index": 1,
+        "char_start": 0,
+        "char_end": 111
+      },
+      {
+        "source_line_id": "p0005_l0002",
+        "page": 5,
+        "line_index": 2,
+        "char_start": 0,
+        "char_end": 67
+      }
+    ],
+    "status": "draft_requires_pdf_review",
+    "definitions": [],
+    "subitems": [
+      {
+        "marker": "أ",
+        "label": "أ",
+        "line_id": "p0004_l0014",
+        "parent_line_id": "p0004_l0013",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "أ . يمارس مفتش العمل اثناء قيامه بوظيفته الصلاحيات المخولة لافراد الضابطة العدلية بموجب قانون اصول المحاكمات\n​الجزائية المعمول به ويعمل بالضبط الذي ينظمه في حدود وظيفته حتى يثبت غير ذلك.",
+        "own_text": "أ . يمارس مفتش العمل اثناء قيامه بوظيفته الصلاحيات المخولة لافراد الضابطة العدلية بموجب قانون اصول المحاكمات\n​الجزائية المعمول به ويعمل بالضبط الذي ينظمه في حدود وظيفته حتى يثبت غير ذلك.",
+        "source_pages": [
+          4
+        ],
+        "source_spans": [
+          {
+            "page": 4,
+            "start_line": 14,
+            "end_line": 15
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ب",
+        "label": "ب",
+        "line_id": "p0004_l0016",
+        "parent_line_id": "p0004_l0013",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 2,
+        "children": [],
+        "text": "ب. للمفتش الطلب من صاحب العمل ازالة المخالفة خلال مدة لا تزيد على سبعة ايام من تاريخ تبلغه ًانذارا ًخطيا بذلك وفي\n​حالة تخلفه فللوزير او من يفوضه ان يقرر اغلاق المؤسسة لحين ازالة المخالفة او صدور قرار المحكمة بشانها.",
+        "own_text": "ب. للمفتش الطلب من صاحب العمل ازالة المخالفة خلال مدة لا تزيد على سبعة ايام من تاريخ تبلغه ًانذارا ًخطيا بذلك وفي\n​حالة تخلفه فللوزير او من يفوضه ان يقرر اغلاق المؤسسة لحين ازالة المخالفة او صدور قرار المحكمة بشانها.",
+        "source_pages": [
+          4
+        ],
+        "source_spans": [
+          {
+            "page": 4,
+            "start_line": 16,
+            "end_line": 17
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      },
+      {
+        "marker": "ج",
+        "label": "ج",
+        "line_id": "p0005_l0001",
+        "parent_line_id": "p0004_l0013",
+        "hierarchy_depth": 1,
+        "hierarchy_level": 1,
+        "children": [],
+        "text": "ج. تحكم المحكمة على المخالف بازالة المخالفة وبغرامة لا تقل عن خمسين ًدينارا ولا تزيد على خمسمائة دينار ولا يجوز\n​تخفيض الغرامة عن حدها الادنى لاي سبب من الاسباب التقديرية المخففة.",
+        "own_text": "ج. تحكم المحكمة على المخالف بازالة المخالفة وبغرامة لا تقل عن خمسين ًدينارا ولا تزيد على خمسمائة دينار ولا يجوز\n​تخفيض الغرامة عن حدها الادنى لاي سبب من الاسباب التقديرية المخففة.",
+        "source_pages": [
+          5
+        ],
+        "source_spans": [
+          {
+            "page": 5,
+            "start_line": 1,
+            "end_line": 2
+          }
+        ],
+        "status": "provisional_unverified_pdf"
+      }
+    ],
+    "subitem_markers": [
+      {
+        "page": 4,
+        "marker": "أ"
+      },
+      {
+        "page": 4,
+        "marker": "ب"
+      },
+      {
+        "page": 5,
+        "marker": "ج"
+      }
+    ],
+    "outline": [
+      {
+        "line_id": "p0004_l0014",
+        "role": "subunit",
+        "label": "أ",
+        "parent_line_id": "p0004_l0013",
+        "children": []
+      },
+      {
+        "line_id": "p0004_l0016",
+        "role": "subunit",
+        "label": "ب",
+        "parent_line_id": "p0004_l0013",
+        "children": []
+      },
+      {
+        "line_id": "p0005_l0001",
+        "role": "subunit",
+        "label": "ج",
+        "parent_line_id": "p0004_l0013",
+        "children": []
+      }
+    ]
+  }
+]
