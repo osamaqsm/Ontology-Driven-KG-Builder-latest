@@ -172,14 +172,17 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
             chunks.extend(rows)
             # Keep stable order inside each branch. On a mixed page only page-level
             # ordering is guaranteed; source cell boxes provide precise evidence.
-            chunks.sort(key=lambda c: (c.get('start_page') or 0, c.get('unit_type') == 'table_row'))
-            print(f'Table chunks: {len(rows)} rows in {len(tables)} tables')
+            chunks.sort(key=lambda c: (c.get('start_page') or 0, bool(c.get('table_id'))))
+            print(f'Table chunks: {len(rows)} source rows in {len(tables)} tables ({sum(c["unit_type"] == "table_context" for c in rows)} spanning context rows)')
         write_json(out / 'article_chunks.json', chunks)
         write_json(out / 'document_tree.json', tree)
         write_json(out / 'chunking_audit.json', {
             'quality': 'DRAFT — OCR and visual structure require source review',
             'pages_processed': [pages[0]['page_number'], pages[-1]['page_number']],
             'chunk_count': len(chunks), 'warnings': audit, 'preamble': preamble,
+            **({'table_chunk_schema': 'compact-table-chunk-v1',
+                'table_chunk_builder_sha256': digest(Path(__file__).resolve().parent / 'table_processing.py')}
+               if raw_tables else {}),
         })
         path = generate_report(out)
         print(f'Chunks: {len(chunks)} | definitions: {sum(len(x["definitions"]) for x in chunks)} | '

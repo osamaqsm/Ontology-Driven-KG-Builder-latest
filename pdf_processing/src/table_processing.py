@@ -251,6 +251,92 @@ def _compatible(previous: dict, grid: dict, table: dict, page_number: int) -> bo
     return True
 
 
+def _column_bounds(grid: dict) -> list[float] | None:
+    """Recover physical leaf boundaries, without assuming any column names."""
+    x0, _, x1, _ = grid["bbox"]
+    n = grid["col_count"]
+    tol = max(0.2, (x1 - x0) * 0.001)
+    # Complete rows provide the strongest evidence for leaf columns.
+    for row in grid["cell_bboxes"]:
+        if all(box is not None for box in row):
+            edges = [row[0][0]] + [box[2] for box in row]
+            if (abs(edges[0] - x0) <= tol and abs(edges[-1] - x1) <= tol
+                    and all(abs(row[i][0] - edges[i]) <= tol for i in range(n))
+                    and all(b - a > tol for a, b in zip(edges, edges[1:]))):
+                return edges
+    # A table can contain only partial spans. Use observed boundaries only;
+    # if they cannot recover n+1 edges, do not invent any column positions.
+    observed = sorted([x0, x1] + [v for row in grid["cell_bboxes"]
+                                  for box in row if box for v in (box[0], box[2])])
+    edges: list[float] = []
+    for x in observed:
+        if not edges or x - edges[-1] > tol:
+            edges.append(x)
+    return edges if len(edges) == n + 1 else None
+
+
+def _covered_columns(box: list[float], bounds: list[float] | None) -> list[int]:
+    """Return exact horizontal leaf coverage; [] means unresolved."""
+    if not bounds:
+        return []
+    tol = max(0.2, (bounds[-1] - bounds[0]) * 0.001)
+    starts = [i for i, x in enumerate(bounds) if abs(x - box[0]) <= tol]
+    ends = [i for i, x in enumerate(bounds) if abs(x - box[2]) <= tol]
+    if len(starts) != 1 or len(ends) != 1 or ends[0] <= starts[0]:
+        return []
+    return list(range(starts[0] + 1, ends[0] + 1))
+
+
+def _full_width(box: list[float], fragment: dict) -> bool:
+    left, _, right, _ = fragment["bbox"]
+    tol = max(0.2, (right - left) * 0.001)
+    return abs(box[0] - left) <= tol and abs(box[2] - right) <= tol
+
+
+def _unique_text(values: list[str]) -> list[str]:
+    # Compare whitespace-normalized keys, preserve source values verbatim.
+    seen, output = set(), []
+    for value in values:
+        key = " ".join(value.split())
+        if key and key not in seen:
+            seen.add(key)
+            output.append(value)
+    return output
+
+
+def _header_map(table: dict) -> tuple[list[list[str]], list[str], bool]:
+    """A spanning group header applies to every covered leaf, not its storage slot.
+
+    Full-width headings belong to table context, not any column. A continuation
+    without printed headers uses its already-validated table's first header.
+    """
+    n = table["fragments"][0]["column_count"]
+    labels: list[list[str]] = [[] for _ in range(n)]
+    context: list[str] = []
+    evidence = table["header_evidence"]
+    resolved = True
+    if not evidence:
+        return labels, context, False
+    first_page = evidence[0]["page"]
+    fragment = next(f for f in table["fragments"] if f["page"] == first_page)
+    for header in evidence:
+        if header["page"] != first_page:
+            continue
+        for value, box in zip(header["cells"], header["cell_bboxes"]):
+            if not box or not value.strip():
+                continue
+            if _full_width(box, fragment):
+                context.append(value)
+                continue
+            covered = _covered_columns(box, fragment["column_bounds"])
+            if not covered:
+                resolved = False
+                # Still retain raw heading in tables.json; no invented mapping.
+            for column in covered:
+                labels[column - 1].append(value)
+    return [_unique_text(x) for x in labels], _unique_text(context), resolved
+
+
 def assemble_tables(raw: dict) -> tuple[list[dict], list[dict]]:
     """Stitch explicitly compatible adjacent fragments; preserve all cells."""
     validate_records(raw)
@@ -292,7 +378,8 @@ def assemble_tables(raw: dict) -> tuple[list[dict], list[dict]]:
                                                   "cells": table["rows"][hr-1]["cells"],
                                                   "cell_bboxes": grid["cell_bboxes"][hr-1]})
             target["fragments"].append({"page": p, "bbox": grid["bbox"], "physical_rows": grid["row_count"],
-                                        "column_count": grid["col_count"], "header_rows": table["header_rows"]})
+                                        "column_count": grid["col_count"], "header_rows": table["header_rows"],
+                                        "column_bounds": _column_bounds(grid)})
             for row in table["rows"]:
                 if row["row_index"] in table["header_rows"]:
                     continue
@@ -308,6 +395,41 @@ def assemble_tables(raw: dict) -> tuple[list[dict], list[dict]]:
     for table in tables:
         table.pop("last_page")
         table.pop("last_grid")
+        labels, header_context, resolved = _header_map(table)
+        table["column_headers"] = labels
+        table["header_context"] = header_context
+        table["header_mapping_resolved"] = resolved
+        fragments = {f["page"]: f for f in table["fragments"]}
+        active: list[int] = []
+        previous_spanning = False
+        for row in table["rows"]:
+            fragment = fragments[row["page"]]
+            present = [box for box in row["cell_bboxes"] if box is not None]
+            full = len(present) == 1 and _full_width(present[0], fragment)
+            row["row_kind"] = "spanning_context" if full else "data"
+            row["column_spans"] = [
+                (_covered_columns(box, fragment["column_bounds"]) if box else [])
+                for box in row["cell_bboxes"]
+            ]
+            if full:
+                if not previous_spanning:
+                    active = []
+                if any(v.strip() for v in row["values"]):
+                    active.append(row["row_index"])
+                row["preceding_context_rows"] = []
+            else:
+                row["preceding_context_rows"] = active.copy()
+            previous_spanning = full
+        if not resolved and table["header_rows"]:
+            warnings.append({"type": "table_header_mapping_review", "severity": "medium",
+                             "table_id": table["table_id"],
+                             "message": "Some printed headers could not be mapped to exact leaf columns."})
+        if any(r["row_kind"] == "data" and any(
+                box is not None and len(span) != 1
+                for box, span in zip(r["cell_bboxes"], r["column_spans"])) for r in table["rows"]):
+            warnings.append({"type": "table_merged_cell_review", "severity": "info",
+                             "table_id": table["table_id"],
+                             "message": "Merged or unresolved data cells remain unassigned to individual columns."})
         if not table["header_rows"]:
             warnings.append({"type": "table_no_explicit_header", "severity": "medium", "table_id": table["table_id"]})
         warnings.append({"type": "table_visual_review_required", "severity": "info", "table_id": table["table_id"],
@@ -316,44 +438,77 @@ def assemble_tables(raw: dict) -> tuple[list[dict], list[dict]]:
 
 
 def table_chunks(tables: list[dict]) -> list[dict]:
-    """One row -> one compatible chunk, with explicit source-bearing cell context."""
+    """Compact self-contained row text; heavy table evidence stays in tables.json.
+
+    The downstream KG loader consumes text alone. Retain relevant printed
+    context in that text, but never repeat a title or entire header record.
+    Spans remain explicitly unresolved rather than automatically yielding
+    a claim for each covered column.
+    """
     chunks = []
     for table in tables:
-        label = table["title"] or table["table_id"]
-        ncols = table["fragments"][0]["column_count"]
-        headers = [[r[i] for r in table["header_rows"] if r[i].strip()] for i in range(ncols)]
+        table_id = table["table_id"]
+        label = table["title"] or table_id
+        headers = table["column_headers"]
+        row_lookup = {r["row_index"]: r for r in table["rows"]}
+        # Printed headings / qualifying metadata can matter for interpreting a
+        # row. Keep distinct lines compactly in the model-facing text, once.
+        table_context = _unique_text([
+            table["title"] or "", *table["header_context"], *table["context_lines"]
+        ])
         for row in table["rows"]:
-            cells = [{"column_index": i+1, "column_headers": headers[i], "value": value,
-                      "page": row["page"], "bbox": row["cell_bboxes"][i]}
-                     for i, value in enumerate(row["values"])]
-            uid = f"{table['table_id']}_row_{row['row_index']:04d}"
-            text_parts = []
-            if not table["title"] and table["source_identifier"] is None:
-                text_parts.append("Local table grouping key: "+table["table_id"])
-            if table["title"]:
-                text_parts.append("Table title: "+table["title"])
+            kind = row["row_kind"]
+            cells = []
+            for i, (value, box, columns) in enumerate(zip(
+                row["values"], row["cell_bboxes"], row["column_spans"]
+            )):
+                if box is None:
+                    continue  # unavailable merged slot is not an empty cell
+                names = headers[columns[0] - 1] if len(columns) == 1 else []
+                cells.append({"column_index": i+1, "column_indices": columns,
+                              "column_headers": names,
+                              "value": value, "page": row["page"], "bbox": box})
+            text_parts = [f"Table ({table_id}): " + (table_context[0] if table_context else label)]
+            if len(table_context) > 1:
+                text_parts.append("Context: " + " | ".join(table_context[1:]))
             if table["source_identifier"] is not None:
-                text_parts.append("Table identifier: "+table["source_identifier"])
-            if table["context_lines"]:
-                text_parts.append("Table-level source context:\n"+"\n".join(table["context_lines"]))
+                text_parts.append("Source table identifier: " + table["source_identifier"])
             if row["source_identifier"] is not None:
-                text_parts.append("Source row identifier: "+row["source_identifier"])
-            text_parts.append("Row cells (physical column order):")
-            for cell in cells:
-                name = " / ".join(cell["column_headers"]) or f"Unlabeled column {cell['column_index']}"
-                text_parts.append(f"{name}: {cell['value']}")
+                text_parts.append("Source row identifier: " + row["source_identifier"])
+            preceding = _unique_text([v for idx in row["preceding_context_rows"]
+                                      for v in row_lookup[idx]["values"] if v.strip()])
+            if preceding:
+                text_parts.append("Prior spanning context (scope unverified): " + " | ".join(preceding))
+            if kind == "spanning_context":
+                value = " | ".join(c["value"] for c in cells if c["value"].strip())
+                text_parts.append("Full-width context row (not a column value): " + (value or "[empty row]"))
+            else:
+                for cell in cells:
+                    columns = cell["column_indices"]
+                    value = cell["value"] if cell["value"].strip() else "[empty cell]"
+                    if len(columns) == 1:
+                        name = " / ".join(cell["column_headers"]) or f"Unlabeled column {columns[0]}"
+                    elif columns:
+                        paths = [" / ".join(headers[c-1]) or f"column {c}" for c in columns]
+                        name = "Merged cell across " + " | ".join(paths) + " (do not assign to individual columns)"
+                    else:
+                        name = f"Cell at physical slot {cell['column_index']} (column coverage unresolved)"
+                    text_parts.append(f"{name}: {value}")
             text = "\n".join(text_parts)
-            chunks.append({"chunk_id": uid, "unit_label": f"{label} — row {row['row_index']}",
-                           "unit_type": "table_row", "unit_identifier": row["source_identifier"],
-                           "article_number": None, "article_label": None, "heading_line_id": None,
-                           "container_path": [{"id": table["table_id"], "label": label, "level": 1, "type": "table"}],
-                           "chapter": None, "chapter_title": None, "table_id": table["table_id"],
-                           "table_identifier": table["source_identifier"], "table_title": table["title"],
-                           "row_index": row["row_index"], "physical_row_index": row["physical_row_index"],
-                           "cells": cells, "table_context": table["context_lines"],
-                           "context_evidence": table["context_evidence"], "header_evidence": table["header_evidence"],
-                           "source_pages": [row["page"]], "start_page": row["page"], "end_page": row["page"],
-                           "source_spans": [], "source_segments": [], "source_evidence": cells,
-                           "status": "draft_requires_pdf_review", "text": text, "char_count": len(text),
-                           "definitions": [], "subitems": [], "subitem_markers": [], "outline": []})
+            uid = f"{table_id}_row_{row['row_index']:04d}"
+            chunks.append({
+                "chunk_id": uid,
+                "unit_label": f"{table_id} — row {row['row_index']}",
+                "unit_type": "table_context" if kind == "spanning_context" else "table_row",
+                "unit_identifier": row["source_identifier"],
+                "article_number": None, "article_label": None,
+                "container_path": [{"id": table_id, "label": table_id, "level": 1, "type": "table"}],
+                "table_id": table_id, "row_index": row["row_index"],
+                "physical_row_index": row["physical_row_index"],
+                "row_kind": kind, "preceding_context_rows": row["preceding_context_rows"],
+                "cells": cells,
+                "source_pages": [row["page"]], "start_page": row["page"], "end_page": row["page"],
+                "status": "draft_requires_pdf_review", "text": text, "char_count": len(text),
+                "definitions": [], "subitems": [], "subitem_markers": [], "outline": [],
+            })
     return chunks
