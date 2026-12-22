@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import pymupdf
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from pdf_ocr import multimodal
 
@@ -29,20 +29,34 @@ Empty visible cells are ""; merged-cell unavailable slots are also ""; put
 text only in the actual spanning cell. If illegible, use [UNCLEAR] and record
 the uncertainty. Never invent column labels. header_rows contains the
 indices of actual leading header rows, not data rows; [] if none.
+A one-row grid can be a complete independent table or the last fragment of
+a multi-page table. Preserve its only physical row as data (header_rows: []).
+Never assume a one-row grid continues another table merely because it has
+the same number of columns. Do not fill empty cells using previous rows.
 Set row_identifier only to an explicitly printed row identifier that is the
 entire text of one cell, otherwise null. Do not create a numeric identifier
 based on sequence. Set table_identifier and title only from visible text.
 Keep verbatim table captions, source law titles, publication references,
-effective dates, footnotes, and relevant explanatory text in context_lines;
+effective dates, and other short identifying context in context_lines;
 do not treat meaningful source metadata as decorative page furniture.
+For clearly table-related notes, footnotes, qualifications or explanatory
+paragraphs printed OUTSIDE the grid, put their complete verbatim text
+(including any printed heading and list items) in that table's notes_text.
+Use notes_text only if its association with this table is visible or explicit;
+otherwise transcribe the prose in body_text. Use "" when there are no notes.
+Do not copy notes_text into context_lines, grid cells, or body_text. Keep
+ordinary unrelated articles/prose in body_text, never discard them.
 A table can span pages: set continues_previous only if the first grid on this
 page visibly continues the candidate previous-page table, with matching
-columns and consistent context; no other grid may continue that candidate.
+columns and consistent content/context; no other grid may continue that candidate.
+Different explicit table titles or source identifiers, a new independent
+table, or incompatible columns are evidence against continuation.
+The candidate may be absent; then continues_previous must be false.
 Don't copy prior rows into the current table. Do not invent a header on later
 pages. A previous table is provided as context, not new source text.
 Return all ordinary non-table body text from the full page, including prose,
 article headings and provisions, in body_text, in reading order. Exclude the
-grid contents, captions/context already recorded and decorative publisher
+grid contents, captions/context/notes already recorded and decorative publisher
 headers/footers from body_text. Keep the decorative text in page_furniture.
 If this is a table-only page, body_text may be empty. Never discard ordinary
 body text because a table appears on the same page. Preserve source order.
@@ -64,6 +78,7 @@ class GridTable(BaseModel):
     header_rows: list[int]
     rows: list[GridRow]
     warnings: list[str]
+    notes_text: str = Field(default_factory=str)
 
 
 class TablePage(BaseModel):
@@ -90,9 +105,11 @@ def detect_layout(pdf: Path, max_pages: int | None = None) -> list[dict]:
         for i in range(count):
             p = doc[i]
             found = p.find_tables().tables
-            # Single-cell boxes / decorative frames are not table grids.
+            # Keep genuine one-row, multi-cell grid candidates. Continuation
+            # is decided later, not by row count. Exclude single-cell frames.
             candidates = sorted(
-                (t for t in found if t.row_count >= 2 and t.col_count >= 2),
+                (t for t in found if t.row_count >= 1 and t.col_count >= 2
+                 and (t.row_count > 1 or sum(c is not None for c in t.rows[0].cells) >= 2)),
                 key=lambda t: (t.bbox[1], t.bbox[0]),
             )
             grids = []
@@ -145,6 +162,7 @@ def _candidate(record: dict, layout: dict) -> dict:
         "page_number": record["page_number"],
         "title": table["title"], "table_identifier": table["table_identifier"],
         "columns": grid["col_count"],
+        "grid_bbox": grid["bbox"], "column_bounds": _column_bounds(grid),
         "header_rows": [table["rows"][i-1]["cells"] for i in table["header_rows"]],
         "final_row": table["rows"][-1]["cells"],
         "context_lines": table["context_lines"],
@@ -247,6 +265,10 @@ def _compatible(previous: dict, grid: dict, table: dict, page_number: int) -> bo
     if previous["source_identifier"] and table["table_identifier"] and previous["source_identifier"] != table["table_identifier"]:
         return False
     if previous["header_rows"] and _headers(table) and previous["header_rows"] != _headers(table):
+        return False
+    # Conflicting explicit titles are another reason to keep grids separate.
+    if previous.get("title") and table.get("title") and (
+            " ".join(previous["title"].split()) != " ".join(table["title"].split())):
         return False
     return True
 
@@ -365,6 +387,10 @@ def assemble_tables(raw: dict) -> tuple[list[dict], list[dict]]:
                 if line not in target["context_lines"]:
                     target["context_lines"].append(line)
                 target["context_evidence"].append({"page": p, "text": line})
+            notes = table.get("notes_text", "")
+            if notes.strip():
+                target.setdefault("notes", []).append({"page": p, "text": notes,
+                                                       "physical_table_index": grid["table_index"]})
             if p not in target["source_pages"]:
                 target["source_pages"].append(p)
             headers = _headers(table)
@@ -511,4 +537,27 @@ def table_chunks(tables: list[dict]) -> list[dict]:
                 "status": "draft_requires_pdf_review", "text": text, "char_count": len(text),
                 "definitions": [], "subitems": [], "subitem_markers": [], "outline": [],
             })
-    return chunks
+        # Outside-grid notes are source content, not a cell or a repeated
+        # heading. Preserve each block once, with the logical table identity.
+        for note_index, note in enumerate(table.get("notes", []), 1):
+            text_parts = [f"Table ({table_id}): " + (table_context[0] if table_context else label)]
+            if table["source_identifier"] is not None:
+                text_parts.append("Source table identifier: " + table["source_identifier"])
+            if len(table_context) > 1:
+                text_parts.append("Context: " + " | ".join(table_context[1:]))
+            text_parts.extend(["Table notes (outside the grid):", note["text"]])
+            text = "\n".join(text_parts)
+            chunks.append({
+                "chunk_id": f"{table_id}_notes_{note_index:04d}",
+                "unit_label": f"{table_id} — notes {note_index}",
+                "unit_type": "table_notes", "unit_identifier": None,
+                "article_number": None, "article_label": None,
+                "container_path": [{"id": table_id, "label": table_id, "level": 1, "type": "table"}],
+                "table_id": table_id, "row_index": None, "physical_row_index": None,
+                "row_kind": "notes", "preceding_context_rows": [], "cells": [],
+                "note_index": note_index, "physical_table_index": note["physical_table_index"],
+                "source_pages": [note["page"]], "start_page": note["page"], "end_page": note["page"],
+                "status": "draft_requires_pdf_review", "text": text, "char_count": len(text),
+                "definitions": [], "subitems": [], "subitem_markers": [], "outline": [],
+            })
+    return sorted(chunks, key=lambda chunk: chunk["start_page"])

@@ -60,6 +60,9 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
     table_mode = os.getenv('PDF_TABLE_MODE', 'auto').strip().lower()
     if table_mode not in ('auto', 'off'):
         raise ValueError('PDF_TABLE_MODE must be auto or off')
+    cell_validation = os.getenv('PDF_CELL_VALIDATION', 'off').strip().lower()
+    if cell_validation not in ('on', 'off'):
+        raise ValueError('PDF_CELL_VALIDATION must be on or off')
     out.mkdir(parents=True, exist_ok=True)
     manifest = {
         'schema': 'dual-path-pdf-chunking-v1', 'pdf_sha256': digest(pdf),
@@ -117,6 +120,9 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
         if state['pdf_sha256'] != digest(pdf) or state['provider'] != provider or state['model'] != model or state['dpi'] != dpi:
             raise ValueError('Table extraction does not belong to this PDF/configuration.')
         layout = state['layout']
+        if state.get('prompt_sha256') != manifest['table_prompt_sha256']:
+            print('Notice: older cached table transcription; a fresh full PDF run is '
+                  'required to detect new single-row grids and classify table notes.')
     if stage in ('all', 'structure', 'chunk'):
         ocr = out / 'ocr_pages.jsonl'
         reviewed = out / 'ocr_pages_reviewed.jsonl'
@@ -157,7 +163,25 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
                     'document_titles': [], 'excluded_source_lines': [], 'containers': [], 'units': []}
         else:
             chunks, audit, preamble, pages, tree = chunk(out)
+        cell_report = None
         if raw_tables:
+            # Post-process a copy only. Original table_extraction.json/cache
+            # stays unchanged, so disabling the experiment exactly restores
+            # the baseline chunking path without new model calls.
+            validation_file = out / 'cell_validation.json'
+            if cell_validation == 'on':
+                from cell_validation import validate_cells
+                raw_tables, cell_report = validate_cells(pdf, raw_tables)
+                validate_records(raw_tables)
+                write_json(validation_file, cell_report)
+                print(f'Cell validation: {cell_report["relocations"]} relocations | '
+                      f'{cell_report["review_required"]} review flags')
+                audit.extend({'type': 'table_cell_validation_review', 'severity': 'medium', **event}
+                             for event in cell_report['events']
+                             if event['action'] != 'relocated_numeric_fragment')
+            elif validation_file.exists():
+                # Avoid a stale report when explicitly rechunking with off.
+                write_json(validation_file, {'schema': 'table-cell-validation-v1', 'mode': 'off'})
             tables, table_audit = assemble_tables(raw_tables)
             rows = table_chunks(tables)
             write_json(out / 'tables.json', tables)
@@ -173,14 +197,22 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
             # Keep stable order inside each branch. On a mixed page only page-level
             # ordering is guaranteed; source cell boxes provide precise evidence.
             chunks.sort(key=lambda c: (c.get('start_page') or 0, bool(c.get('table_id'))))
-            print(f'Table chunks: {len(rows)} source rows in {len(tables)} tables ({sum(c["unit_type"] == "table_context" for c in rows)} spanning context rows)')
+            print(f'Table chunks: {sum(c["unit_type"] == "table_row" for c in rows)} data rows, '
+                  f'{sum(c["unit_type"] == "table_context" for c in rows)} spanning context rows, '
+                  f'{sum(c["unit_type"] == "table_notes" for c in rows)} notes blocks '
+                  f'in {len(tables)} tables')
         write_json(out / 'article_chunks.json', chunks)
         write_json(out / 'document_tree.json', tree)
         write_json(out / 'chunking_audit.json', {
             'quality': 'DRAFT — OCR and visual structure require source review',
             'pages_processed': [pages[0]['page_number'], pages[-1]['page_number']],
             'chunk_count': len(chunks), 'warnings': audit, 'preamble': preamble,
-            **({'table_chunk_schema': 'compact-table-chunk-v1',
+            **({'cell_validation': {
+                'mode': 'on', 'relocations': cell_report['relocations'],
+                'review_required': cell_report['review_required'],
+                'tables_skipped': cell_report['tables_skipped'],
+                'report_file': 'cell_validation.json'}} if cell_report is not None else {}),
+            **({'table_chunk_schema': 'compact-table-chunk-v2',
                 'table_chunk_builder_sha256': digest(Path(__file__).resolve().parent / 'table_processing.py')}
                if raw_tables else {}),
         })
