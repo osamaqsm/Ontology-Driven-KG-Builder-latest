@@ -21,6 +21,9 @@ from chunk_articles import chunk
 from generate_article_report import generate_report
 from table_processing import (TABLE_PROMPT, assemble_tables, body_overrides, detect_layout,
                               extract_tables, table_chunks, validate_records)
+from table_hierarchy import SCOPE_PROMPT, detect_scopes
+from semantic_chunks import group_semantic_chunks
+from source_identity import load_verified_source_metadata, apply_verified_identifiers
 
 
 def digest(path: Path) -> str:
@@ -60,6 +63,17 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
     table_mode = os.getenv('PDF_TABLE_MODE', 'auto').strip().lower()
     if table_mode not in ('auto', 'off'):
         raise ValueError('PDF_TABLE_MODE must be auto or off')
+    table_hierarchy = os.getenv('PDF_TABLE_HIERARCHY', 'on').strip().lower()
+    if table_hierarchy not in ('on', 'off'):
+        raise ValueError('PDF_TABLE_HIERARCHY must be on or off')
+    hierarchy_enabled = table_mode == 'auto' and table_hierarchy == 'on'
+    table_chunk_mode = os.getenv('PDF_TABLE_CHUNK_MODE', 'semantic').strip().lower()
+    if table_chunk_mode not in ('semantic', 'row'):
+        raise ValueError('PDF_TABLE_CHUNK_MODE must be semantic or row')
+    semantic_enabled = hierarchy_enabled and table_chunk_mode == 'semantic'
+    # Optional reviewed metadata is an export-only input, not part of the
+    # extraction cache or scope-model prompts. Validate its PDF hash up front.
+    verified_sources = load_verified_source_metadata(pdf) if hierarchy_enabled else []
     cell_validation = os.getenv('PDF_CELL_VALIDATION', 'off').strip().lower()
     if cell_validation not in ('on', 'off'):
         raise ValueError('PDF_CELL_VALIDATION must be on or off')
@@ -76,6 +90,10 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
         'table_source_sha256': digest(Path(__file__).resolve().parent / 'table_processing.py'),
         'table_prompt_sha256': hashlib.sha256(TABLE_PROMPT.encode()).hexdigest()
     }
+    if hierarchy_enabled:
+        manifest['table_hierarchy'] = 'global-v1'
+        manifest['table_scope_prompt_sha256'] = hashlib.sha256(SCOPE_PROMPT.encode()).hexdigest()
+        manifest['table_hierarchy_source_sha256'] = digest(Path(__file__).resolve().parent / 'table_hierarchy.py')
     manifest_file = out / 'manifest.json'
     if manifest_file.exists():
         original = json.loads(manifest_file.read_text(encoding='utf-8'))
@@ -121,8 +139,11 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
             raise ValueError('Table extraction does not belong to this PDF/configuration.')
         layout = state['layout']
         if state.get('prompt_sha256') != manifest['table_prompt_sha256']:
-            print('Notice: older cached table transcription; a fresh full PDF run is '
-                  'required to detect new single-row grids and classify table notes.')
+            print('Notice: cached table transcription uses a different prompt; a fresh full run '
+                  'is needed to obtain new visual observations.')
+        # Old v1.4 per-grid metadata is deliberately ignored by the baseline
+        # assembly and the global scope inventory. Its transcription can be
+        # reused when rechunking after verifying source/configuration.
     if stage in ('all', 'structure', 'chunk'):
         ocr = out / 'ocr_pages.jsonl'
         reviewed = out / 'ocr_pages_reviewed.jsonl'
@@ -164,6 +185,9 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
         else:
             chunks, audit, preamble, pages, tree = chunk(out)
         cell_report = None
+        tables = []
+        if verified_sources and not raw_tables:
+            raise ValueError('Reviewed source identities supplied, but no table sources detected.')
         if raw_tables:
             # Post-process a copy only. Original table_extraction.json/cache
             # stays unchanged, so disabling the experiment exactly restores
@@ -184,15 +208,40 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
                 write_json(validation_file, {'schema': 'table-cell-validation-v1', 'mode': 'off'})
             tables, table_audit = assemble_tables(raw_tables)
             rows = table_chunks(tables)
+            scopes = []
+            if hierarchy_enabled:
+                scopes, scope_audit = detect_scopes(
+                    out, raw_tables, tables, rows, chunks, result, get_vlm=get_vlm,
+                    provider=provider, model=model, refresh=refresh)
+                if verified_sources:
+                    scope_audit = apply_verified_identifiers(scopes, [*rows, *chunks],
+                                                             scope_audit, verified_sources)
+                    write_json(out / 'table_scopes.json', {
+                        'schema': 'global-table-scopes-v1', 'scopes': scopes,
+                        'warnings': scope_audit, 'metadata_source': pdf.with_suffix('.sources.json').name})
+                    print(f'Reviewed source identities: {len(verified_sources)} confirmed from metadata')
+                audit.extend(scope_audit)
+                tree['table_scopes'] = scopes
+                body_context = {c['chunk_id']: c['source_context']['source_scope_id']
+                                for c in chunks if c.get('source_context', {}).get('source_scope_id')}
+                for unit in tree['units']:
+                    if unit['chunk_id'] in body_context:
+                        unit['source_scope_id'] = body_context[unit['chunk_id']]
+            elif (out / 'table_scopes.json').exists():
+                write_json(out / 'table_scopes.json', {'schema': 'global-table-scopes-v1',
+                           'mode': 'off', 'scopes': [], 'warnings': []})
             write_json(out / 'tables.json', tables)
             write_json(out / 'table_chunks.json', rows)
             audit.extend(table_audit)
             tree['tables'] = [{'table_id': t['table_id'], 'label': t['title'],
-                               'source_pages': t['source_pages'], 'rows': len(t['rows'])} for t in tables]
+                               'source_pages': t['source_pages'], 'rows': len(t['rows']),
+                               **({'source_scope_ids': t['source_scope_ids']} if 'source_scope_ids' in t else {})} for t in tables]
             tree['table_page_furniture'] = [{'page': p['page_number'], 'text': p['page_furniture']}
                                              for p in raw_tables['pages']]
             tree['units'].extend({'chunk_id': c['chunk_id'], 'label': c['unit_label'],
-                                  'container_path': c['container_path']} for c in rows)
+                                  'container_path': c['container_path'],
+                                  **({'source_scope_id': c['source_context']['source_scope_id']}
+                                     if c.get('source_context', {}).get('source_scope_id') else {})} for c in rows)
             chunks.extend(rows)
             # Keep stable order inside each branch. On a mixed page only page-level
             # ordering is guaranteed; source cell boxes provide precise evidence.
@@ -201,12 +250,32 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
                   f'{sum(c["unit_type"] == "table_context" for c in rows)} spanning context rows, '
                   f'{sum(c["unit_type"] == "table_notes" for c in rows)} notes blocks '
                   f'in {len(tables)} tables')
+
+        # The output-only semantic representation never changes the scope
+        # detection cache or the detailed row/cell transcript.
+        detailed_chunks = chunks
+        if semantic_enabled:
+            chunks, semantic_map, semantic_audit = group_semantic_chunks(detailed_chunks, tables)
+            audit.extend(semantic_audit)
+            write_json(out / 'article_chunks_detailed.json', detailed_chunks)
+            write_json(out / 'semantic_chunk_map.json', {'schema': 'semantic-chunk-map-v1',
+                       'mode': 'semantic', 'chunks': semantic_map})
+            tree['semantic_units'] = semantic_map
+            print(f'Semantic chunks: {len(detailed_chunks)} detailed units -> {len(chunks)} final chunks')
+        elif (out / 'semantic_chunk_map.json').exists():
+            write_json(out / 'semantic_chunk_map.json', {'schema': 'semantic-chunk-map-v1',
+                       'mode': 'row', 'chunks': []})
+            write_json(out / 'article_chunks_detailed.json', detailed_chunks)
         write_json(out / 'article_chunks.json', chunks)
         write_json(out / 'document_tree.json', tree)
         write_json(out / 'chunking_audit.json', {
             'quality': 'DRAFT — OCR and visual structure require source review',
             'pages_processed': [pages[0]['page_number'], pages[-1]['page_number']],
             'chunk_count': len(chunks), 'warnings': audit, 'preamble': preamble,
+            **({'semantic_chunk_schema': 'semantic-unit-chunk-v1',
+                'detailed_chunk_count': len(detailed_chunks),
+                'semantic_builder_sha256': digest(Path(__file__).resolve().parent / 'semantic_chunks.py')}
+               if semantic_enabled else {}),
             **({'cell_validation': {
                 'mode': 'on', 'relocations': cell_report['relocations'],
                 'review_required': cell_report['review_required'],
@@ -217,8 +286,8 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
                if raw_tables else {}),
         })
         path = generate_report(out)
-        print(f'Chunks: {len(chunks)} | definitions: {sum(len(x["definitions"]) for x in chunks)} | '
-              f'subitems: {sum(len(x["subitems"]) for x in chunks)} | warnings: {len(audit)}')
+        print(f'Chunks: {len(chunks)} | definitions: {sum(len(x["definitions"]) for x in detailed_chunks)} | '
+              f'subitems: {sum(len(x["subitems"]) for x in detailed_chunks)} | warnings: {len(audit)}')
         print(f'Review HTML: {path}')
         return {'chunks': len(chunks), 'warnings': len(audit)}
     return {'stage': stage, 'out': str(out)}

@@ -80,6 +80,11 @@ enrichment before sacrificing core knowledge or valid Turtle.
 - Preserve condition-to-effect, actor-to-action, and other rule relationships
   where supported. Do not invent participants, obligations, events, or causal
   links merely to complete a pattern.
+  Apply this equally to prose, list items, table rows, and notes. If a source
+  unit states a condition and effect that the ontology can faithfully express,
+  represent them as explicitly related semantic participants, not a single
+  generic retrieval topic or comment. Interpret cells with their headings and
+  qualifiers; empty cells alone do not imply zero or absence.
 - Preserve every meaningful component of a compound statement or enumeration.
   Separate independently meaningful claims when the ontology supports them.
   Use a qualified composite concept when separation would change the meaning
@@ -558,7 +563,7 @@ def main():
     client = OpenAI(api_key=api_key, base_url=base_url, timeout=timeout, max_retries=0)
     requests = []
     report = {
-        "prompt_version": "3.3",
+        "prompt_version": "3.4-lite",
         "model": model,
         "reasoning_effort": os.getenv("LLM_REASONING_EFFORT", "").strip() or None,
         "timeout_seconds": timeout,

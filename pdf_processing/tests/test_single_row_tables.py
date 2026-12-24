@@ -146,7 +146,7 @@ class SingleRowTables(unittest.TestCase):
                 return next(responses)
         fake = FakeVLM()
         out = self.root / "run"
-        with patch.dict(os.environ, {"PDF_TABLE_MODE": "auto", "PDF_CELL_VALIDATION": "on"}), \
+        with patch.dict(os.environ, {"PDF_TABLE_MODE": "auto", "PDF_CELL_VALIDATION": "on", "PDF_TABLE_HIERARCHY": "off"}), \
              patch.object(pipeline, "VLM", return_value=fake):
             pipeline.run(self.file, out, provider="gemini", model="offline-test")
         chunks = json.loads((out/"article_chunks.json").read_text())
@@ -178,7 +178,7 @@ class SingleRowTables(unittest.TestCase):
                     "unit_identifier": "X", "unit_kind": "section",
                     "visual_reason": "Printed heading"}]})
         out = self.root / "mixed_run"
-        with patch.dict(os.environ, {"PDF_TABLE_MODE": "auto", "PDF_CELL_VALIDATION": "on"}), \
+        with patch.dict(os.environ, {"PDF_TABLE_MODE": "auto", "PDF_CELL_VALIDATION": "on", "PDF_TABLE_HIERARCHY": "off"}), \
              patch.object(pipeline, "VLM", return_value=FakeVLM()):
             pipeline.run(pdf, out, provider="gemini", model="offline-test")
         chunks = json.loads((out/"article_chunks.json").read_text())

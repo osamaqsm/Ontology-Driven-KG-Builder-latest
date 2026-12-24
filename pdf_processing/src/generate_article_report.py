@@ -20,8 +20,8 @@ def render_html(chunks: list[dict], audit: dict | None = None) -> str:
     links = []
     for index, chunk in enumerate(chunks, start=1):
         anchor = f'unit-{index}'
-        label = str(chunk.get('unit_label') or f'Unit {index}')
-        container = ' › '.join(str(c.get('label', '')) for c in chunk.get('container_path', []))
+        label = str(chunk.get('unit_label') or chunk.get('id') or f'Unit {index}')
+        container = chunk.get('source') or ' › '.join(str(c.get('label', '')) for c in chunk.get('container_path', []))
         pages = ', '.join(map(str, chunk.get('source_pages', [])))
         text = str(chunk.get('text', ''))
         spans = ', '.join(f"p{s['page']} lines {s['start_line']}–{s['end_line']}" for s in chunk.get('source_spans', []))
@@ -61,6 +61,12 @@ def render_html(chunks: list[dict], audit: dict | None = None) -> str:
 
 def generate_report(output_dir: Path) -> Path:
     chunks = json.loads((output_dir / 'article_chunks.json').read_text(encoding='utf-8'))
+    # Enrich the HTML view only, not the compact model-facing JSON.
+    map_file = output_dir / 'semantic_chunk_map.json'
+    if map_file.is_file():
+        members = {item['id']: item for item in json.loads(map_file.read_text(encoding='utf-8')).get('chunks', [])}
+        chunks = [{**c, 'source_pages': members[c['id']]['source_pages']}
+                  if c.get('id') in members else c for c in chunks]
     audit_file = output_dir / 'chunking_audit.json'
     audit = json.loads(audit_file.read_text(encoding='utf-8')) if audit_file.exists() else {}
     target = output_dir / 'article_chunks_report.html'
