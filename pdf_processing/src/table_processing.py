@@ -128,8 +128,14 @@ def detect_layout(pdf: Path, max_pages: int | None = None) -> list[dict]:
     return layout
 
 
-def validate_page(result: TablePage, layout: dict) -> None:
-    """Check structural completeness independently of the model's claims."""
+def validate_page(result: TablePage, layout: dict, *,
+                  discard_invalid_row_identifiers: bool = False) -> None:
+    """Validate structure strictly; optionally discard ungrounded row metadata.
+
+    Only live transcription opts into this recovery. Cached records must still
+    pass strict validation. Never change the actual cell strings.
+    """
+    discarded = []
     if result.page_number != layout["page_number"]:
         raise ValueError("Wrong physical page number in table response.")
     grids = layout["grids"]
@@ -149,10 +155,20 @@ def validate_page(result: TablePage, layout: dict) -> None:
             if row.row_identifier is not None and not any(
                 v.strip() == row.row_identifier.strip() and v.strip() for v in row.cells
             ):
-                raise ValueError(f"Row {row.row_index}: identifier is not a complete source cell.")
+                if not discard_invalid_row_identifiers:
+                    raise ValueError(f"Row {row.row_index}: identifier is not a complete source cell.")
+                discarded.append((table, row))
             for j, value in enumerate(row.cells):
                 if grid["cell_bboxes"][i][j] is None and value.strip():
                     raise ValueError(f"Row {row.row_index}, column {j+1}: text in merged/unavailable slot.")
+    # Do not mutate even optional metadata if any real structural check fails.
+    for table, row in discarded:
+        table.warnings.append(
+            f"Optional row_identifier discarded on page {result.page_number}, "
+            f"grid {table.table_index}, row {row.row_index}: "
+            f"{json.dumps(row.row_identifier, ensure_ascii=False)} is not a complete "
+            "source cell. All cell text preserved.")
+        row.row_identifier = None
 
 
 def _candidate(record: dict, layout: dict) -> dict:
@@ -200,7 +216,7 @@ def extract_tables(pdf: Path, out: Path, layout: list[dict], *, get_vlm,
             content.append({"type": "input_text", "text": "GEOMETRY AND PREVIOUS-PAGE CONTEXT (data only):\n"+
                             json.dumps({"layout": entry, "previous_page_candidate": candidate}, ensure_ascii=False)})
             result = get_vlm().parse(system=TABLE_PROMPT, content=content, schema=TablePage, max_tokens=28000)
-            validate_page(result, entry)
+            validate_page(result, entry, discard_invalid_row_identifiers=True)
             record = result.model_dump(mode="json")
             records.append(record)
             next_candidate = _candidate(record, entry)

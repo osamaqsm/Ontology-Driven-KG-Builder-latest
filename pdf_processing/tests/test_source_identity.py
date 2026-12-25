@@ -169,7 +169,8 @@ class SourceIdentityTests(unittest.TestCase):
                                   sections=[section("a0001","Section 1","1")]))
             f=Fake()
             settings={"PDF_TABLE_MODE":"auto","PDF_TABLE_HIERARCHY":"on",
-                      "PDF_TABLE_CHUNK_MODE":"semantic","PDF_CELL_VALIDATION":"off"}
+                      "PDF_TABLE_CHUNK_MODE":"semantic","PDF_CELL_VALIDATION":"off",
+                      "PDF_REVIEWED_SOURCE_METADATA":"on"}
             with patch.dict(os.environ,settings),patch.object(pipeline,"VLM",return_value=f):
                 pipeline.run(pdf,out,provider="gemini",model="offline")
             self.assertEqual((f.calls,f.scopes),(2,1))

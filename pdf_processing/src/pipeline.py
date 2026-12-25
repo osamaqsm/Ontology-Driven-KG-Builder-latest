@@ -71,9 +71,13 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
     if table_chunk_mode not in ('semantic', 'row'):
         raise ValueError('PDF_TABLE_CHUNK_MODE must be semantic or row')
     semantic_enabled = hierarchy_enabled and table_chunk_mode == 'semantic'
-    # Optional reviewed metadata is an export-only input, not part of the
-    # extraction cache or scope-model prompts. Validate its PDF hash up front.
-    verified_sources = load_verified_source_metadata(pdf) if hierarchy_enabled else []
+    # The normal pipeline uses ONLY the PDF. Previously reviewed sidecars
+    # are an explicit, opt-in compatibility path, never implicit input.
+    reviewed_identity = os.getenv('PDF_REVIEWED_SOURCE_METADATA', 'off').strip().lower()
+    if reviewed_identity not in ('on', 'off'):
+        raise ValueError('PDF_REVIEWED_SOURCE_METADATA must be on or off')
+    verified_sources = (load_verified_source_metadata(pdf)
+                        if hierarchy_enabled and reviewed_identity == 'on' else [])
     cell_validation = os.getenv('PDF_CELL_VALIDATION', 'off').strip().lower()
     if cell_validation not in ('on', 'off'):
         raise ValueError('PDF_CELL_VALIDATION must be on or off')
@@ -212,7 +216,7 @@ def run(pdf: Path, out: Path, *, provider: str, model: str,
             if hierarchy_enabled:
                 scopes, scope_audit = detect_scopes(
                     out, raw_tables, tables, rows, chunks, result, get_vlm=get_vlm,
-                    provider=provider, model=model, refresh=refresh)
+                    provider=provider, model=model, refresh=refresh, pdf=pdf)
                 if verified_sources:
                     scope_audit = apply_verified_identifiers(scopes, [*rows, *chunks],
                                                              scope_audit, verified_sources)

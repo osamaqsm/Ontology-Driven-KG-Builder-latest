@@ -10,6 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 from rdflib import Graph
+from kg_export import export_graphs
 
 ROOT = Path(__file__).resolve().parent
 
@@ -92,6 +93,12 @@ enrichment before sacrificing core knowledge or valid Turtle.
 - Apply the same extraction standard to the entire chunk. Avoid redundant
   individuals, paraphrases, and mechanically expanded inverse or superclass
   assertions; retain distinct supported relationships.
+- When processing multiple chunks jointly, reuse shared concepts
+  and legal actors across sources whenever their identities are
+  equivalent. Extract all source-grounded relationships between
+  individuals across source units using the supplied ontology.
+  Preserve all legal qualifications, and never invent relationships
+  merely to increase graph connectivity.
 
 ## 3. Grounding and qualified meaning
 
@@ -585,15 +592,11 @@ def main():
         kg = build_graph(client, model, ontology, schema, chunks, namespace,
                          batch_size=batch_size, requests=requests)
 
-        # Preserve the v3.3 all-or-nothing graph output behavior.
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        temporary = args.output.with_name(args.output.name + ".tmp")
-        try:
-            kg.serialize(destination=str(temporary), format="turtle", encoding="utf-8")
-            Graph().parse(str(temporary), format="turtle")
-            temporary.replace(args.output)
-        finally:
-            temporary.unlink(missing_ok=True)
+        # Format and save the same extraction in two Turtle files.
+        abox_path, abox_count = export_graphs(kg, schema, args.output, namespace)
+        report["output_abox_file"] = str(abox_path)
+        report["output_abox_triples"] = abox_count
+        print(f"Saved ABox-only graph: {abox_path} ({abox_count} triples)")
         report["status"] = "succeeded"
         report["output_triples"] = len(kg)
         report["new_triples"] = len(kg) - len(schema)

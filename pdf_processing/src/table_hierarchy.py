@@ -8,10 +8,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel
+import pymupdf
 
 
 SCOPE_PROMPT = """Identify the enclosing TABLE SOURCES in this complete ordered
@@ -32,16 +34,30 @@ ambiguous ranges rather than joining sources by column similarity alone.
 
 For a visible enclosing heading, give its exact source_heading and
 heading_anchor_id, and the appropriate enclosing source_kind (table, schedule,
-annex, appendix or other). Never classify a body article or section as the
-parent just because its heading happens to be a grid caption. The complete
-parent caption can appear in context_lines of the first grid, while that
-grid and subsequent grids have their own numbered section headings. A legal source_identifier
-must be explicitly attached to this enclosing source, not its law number,
-year, page, internal article or a mere reference from another article.
-Quote exact identifier_evidence_text from identifier_anchor_id, which may
-be a later continuation heading within the same range. If not clear, return
-null for the identifier and its evidence. A technical range is not proof of
-legal identity. If the source heading is unavailable, leave it null.
+annex, appendix or other). Use visual captions, full-width context rows,
+body heading anchors and native_caption_candidates (nearby PDF text-layer
+blocks, when available). Native candidates are additional source evidence,
+not authoritative metadata: reading order, text quality and attachment may
+be uncertain. Prefer the visible caption and use native evidence only if
+clearly relevant to this source. Never promote a body article or an internal
+section to the parent.
+
+For each range examine ALL its anchors, including later continuation captions.
+A legal source_identifier must be explicitly attached to the enclosing source.
+Distinguish its number from the number of the law it is attached to, a year,
+page, row/section number or a reference from another provision. A number in
+a title that modifies the law, not the table, is NOT enough. Do not infer
+identifiers from order, from the physical grid ID, or from a sequence.
+Copy the entire relevant visible_text or native_caption_candidates entry
+verbatim as identifier_evidence_text and its identifier_anchor_id; the entry
+must name the enclosing source, not just provide a bare number or a reference.
+A later explicit continuation caption can establish the same source's number
+for earlier related fragments in its range; it is not a new source boundary by
+itself. If no full source title is visible, an explicit continuation heading
+that names the enclosing source can itself be the literal source_heading.
+If conflicting or unclear, return null for
+the identifier and its evidence. Preserve the observed title even if its
+number is unresolved. No invented source identity.
 
 Optional sections: list only actual subordinate headings, anchored in their
 own table block at start_anchor_id, with exact section_heading and explicit
@@ -91,9 +107,33 @@ def _quote_exists(quote: str | None, evidence: list[str]) -> bool:
     return bool(q and any(q in _norm(item) for item in evidence))
 
 
+def _decimal_ascii(value: str) -> str:
+    return "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in value)
+
+
+def _identifier_pattern(value: str) -> str:
+    # Printed decimal IDs can be adjacent to a word without whitespace.
+    # Still do not match a substring of a larger number (2 is not 12).
+    boundary = r"\d" if value.isdecimal() else r"\w"
+    return "(?<!" + boundary + ")" + re.escape(value) + "(?!" + boundary + ")"
+
+
 def _id_present(identifier: str | None, quote: str | None) -> bool:
-    value = _norm(identifier)
-    return bool(value and re.search(r"(?<!\w)" + re.escape(value) + r"(?!\w)", _norm(quote)))
+    value = _decimal_ascii(_norm(identifier))
+    return bool(value and re.search(_identifier_pattern(value), _decimal_ascii(_norm(quote))))
+
+
+def _complete_identifier_evidence(identifier, quote, evidence):
+    """Require a whole evidence entry with words beyond the identifier.
+
+    Exact textual grounding is not a language-aware determination of legal
+    meaning; the model still judges whether the caption identifies the parent.
+    """
+    q, ident = _norm(quote), _norm(identifier)
+    if not _id_present(ident, q) or q not in [_norm(e) for e in evidence]:
+        return False
+    rest = re.sub(_identifier_pattern(_decimal_ascii(ident)), "", _decimal_ascii(q))
+    return any(c.isalpha() for c in rest)
 
 
 def _excerpt(value, limit=500):
@@ -105,14 +145,73 @@ def _unique(values):
     return list(dict.fromkeys(v for v in (_norm(x) for x in values) if v))
 
 
+def native_caption_candidates(pdf: Path, layout: list[dict]) -> dict:
+    """Bounded native caption text, no extra OCR or API.
+
+    Collect whole blocks above grids and text inside actual full-width cells,
+    not ordinary data cells. These are candidates, not legal identifiers.
+    VLM evidence remains the fallback for scans or broken text layers.
+    """
+    found = {}
+    with pymupdf.open(pdf) as doc:
+        for entry in layout:
+            page = doc[entry["page_number"] - 1]
+            grids = [pymupdf.Rect(g["bbox"]) for g in entry["grids"]]
+            # Text-layer hints are optional: broken native extraction must not
+            # obstruct the already validated visual path.
+            try:
+                blocks = [b for b in page.get_text("blocks", sort=True) if b[6] == 0]
+                textpage = page.get_textpage()
+            except (RuntimeError, ValueError):
+                continue
+            for grid_info, grid in zip(entry["grids"], grids):
+                above = max((g.y1 for g in grids if g.y1 <= grid.y0 + 0.5
+                             and g != grid), default=page.rect.y0)
+                nearby = []
+                for block in blocks:
+                    rect = pymupdf.Rect(*block[:4])
+                    # Keep whole blocks above the grid, with horizontal overlap.
+                    # A block crossing any grid is not caption evidence.
+                    if (rect.y0 >= above - 0.5 and rect.y1 <= grid.y0 + 0.5
+                            and rect.x1 > grid.x0 and rect.x0 < grid.x1
+                            and not any((rect & g).get_area() > 0.5 for g in grids)):
+                        text = _norm(block[4])
+                        if text and len(text) <= 900 and not text.count("\ufffd"):
+                            nearby.append(text)
+                # At most the closest four blocks; keep full, unmodified text.
+                nearby = nearby[-4:]
+                combined = " ".join(nearby)
+                values = _unique([*nearby, combined] if len(combined) <= 1400 else nearby)
+                if values:
+                    found[(entry["page_number"], tuple(grid))] = values
+                for cells in grid_info["cell_bboxes"]:
+                    present = [cell for cell in cells if cell is not None]
+                    if len(present) != 1:
+                        continue
+                    rect = pymupdf.Rect(*present[0])
+                    if abs(rect.x0 - grid.x0) > 1 or abs(rect.x1 - grid.x1) > 1:
+                        continue
+                    try:
+                        text = _norm(page.get_textbox(rect, textpage=textpage))
+                    except (RuntimeError, ValueError):
+                        continue
+                    if text and len(text) <= 900 and "\ufffd" not in text:
+                        found[(entry["page_number"], tuple(present[0]))] = [text]
+    return found
+
+
 def build_inventory(raw: dict, tables: list[dict], rows: list[dict],
-                    body: list[dict], structure: dict) -> tuple[dict, dict]:
+                    body: list[dict], structure: dict, *,
+                    native_captions: dict | None = None) -> tuple[dict, dict]:
     """Anchors at fragment starts and spanning rows, not an LLM call per row.
     Member IDs are kept on the Python side; body chunks stay independent.
     """
     visible = {(page["page_number"], tuple(grid["bbox"])): observation
                for page, layout in zip(raw["pages"], raw["state"]["layout"])
                for grid, observation in zip(layout["grids"], page["tables"])}
+    geometry = {(p["page_number"], tuple(grid["bbox"])): grid
+                for p in raw["state"]["layout"] for grid in p["grids"]}
+    native_captions = native_captions or {}
     row_ids = {(c["table_id"], c["row_index"]): c["chunk_id"] for c in rows
                if c.get("row_index") is not None}
     note_ids = {(c["table_id"], c["note_index"]): c["chunk_id"] for c in rows
@@ -139,6 +238,14 @@ def build_inventory(raw: dict, tables: list[dict], rows: list[dict],
             for hr in observation["header_rows"]:
                 headings.extend(observation["rows"][hr-1]["cells"])
             current = add(table, page, "grid_start", headings)
+            grid = geometry[(page, tuple(fragment["bbox"]))]
+            candidates = list(native_captions.get((page, tuple(fragment["bbox"])), []))
+            for hr in observation["header_rows"]:
+                for box in grid["cell_bboxes"][hr-1]:
+                    if box is not None:
+                        candidates.extend(native_captions.get((page, tuple(box)), []))
+            if candidates:
+                current["native_caption_candidates"] = _unique(candidates)
             for row in table["rows"]:
                 if row["page"] != page:
                     continue
@@ -150,6 +257,11 @@ def build_inventory(raw: dict, tables: list[dict], rows: list[dict],
                         current["visible_text"] = _unique(current["visible_text"] + evidence)
                     else:
                         current = add(table, page, "spanning_context", evidence)
+                    native = [v for box in row["cell_bboxes"] if box is not None
+                              for v in native_captions.get((page, tuple(box)), [])]
+                    if native:
+                        current["native_caption_candidates"] = _unique(
+                            [*current.get("native_caption_candidates", []), *native])
                 current["physical_rows"].append(row["physical_row_index"])
                 members[current["anchor_id"]].append(row_ids[(table_id, row["row_index"])])
             for index, note in enumerate(table.get("notes", []), 1):
@@ -233,7 +345,8 @@ def resolve_plan(plan: ScopePlan, inventory: dict, members: dict) -> tuple[list[
 
         def evidence(anchor_id):
             if anchor_id in this_ids:
-                return by_id[anchor_id]["visible_text"]
+                anchor = by_id[anchor_id]
+                return [*anchor["visible_text"], *anchor.get("native_caption_candidates", [])]
             if anchor_id in body_ids:
                 return bodies[anchor_id]["visible_text"]
             if anchor_id in headings and min_page-1 <= headings[anchor_id]["page"] <= max_page:
@@ -270,13 +383,17 @@ def resolve_plan(plan: ScopePlan, inventory: dict, members: dict) -> tuple[list[
             context["source_identity_status"] = "heading_only"
             if _norm(proposed.source_kind):
                 context["legal_source_kind"] = proposed.source_kind
-            if (_id_present(proposed.source_identifier, proposed.identifier_evidence_text)
-                    and _quote_exists(proposed.identifier_evidence_text, evidence(proposed.identifier_anchor_id))):
-                # A subsection heading alone is not evidence of its parent's number.
-                if not any(_norm(proposed.identifier_evidence_text) == _norm(s["legal_section_heading"])
-                           for s in section_map.values()):
-                    context["legal_source_identifier"] = proposed.source_identifier
-                    context["source_identity_status"] = "identified"
+            # A note or ordinary body reference cannot independently identify
+            # the enclosing source. Require a complete heading-evidence entry.
+            aid = proposed.identifier_anchor_id
+            structural_anchor = ((aid in this_ids and by_id[aid]["kind"] != "table_notes")
+                                 or aid in headings)
+            if (structural_anchor and _complete_identifier_evidence(
+                    proposed.source_identifier, proposed.identifier_evidence_text, evidence(aid))
+                    and not any(_norm(proposed.identifier_evidence_text) == _norm(s["legal_section_heading"])
+                                for s in section_map.values())):
+                context["legal_source_identifier"] = proposed.source_identifier
+                context["source_identity_status"] = "identified"
             if proposed.source_identifier and "legal_source_identifier" not in context:
                 warn("Parent number lacks distinct source evidence; omitted.")
         elif heading or proposed.source_identifier:
@@ -308,8 +425,10 @@ def resolve_plan(plan: ScopePlan, inventory: dict, members: dict) -> tuple[list[
                        "sections": [{"start_anchor_id": aid, **s} for aid, s in section_map.items()],
                        "body_chunk_ids": body_ids, "chunk_count": len(chunk_ids),
                        "evidence": {"heading_anchor_id": proposed.heading_anchor_id,
-                                    "identifier_anchor_id": proposed.identifier_anchor_id,
-                                    "identifier_evidence_text": proposed.identifier_evidence_text}})
+                                    "identifier_anchor_id": (proposed.identifier_anchor_id
+                                        if context["source_identity_status"] == "identified" else None),
+                                    "identifier_evidence_text": (proposed.identifier_evidence_text
+                                        if context["source_identity_status"] == "identified" else None)}})
     if next_index != len(anchors):
         raise ValueError("Scope plan does not cover every table anchor.")
     return scopes, assignments, warnings
@@ -317,8 +436,10 @@ def resolve_plan(plan: ScopePlan, inventory: dict, members: dict) -> tuple[list[
 
 def detect_scopes(out: Path, raw: dict, tables: list[dict], rows: list[dict],
                   body: list[dict], structure: dict, *, get_vlm, provider: str,
-                  model: str, refresh: bool) -> tuple[list[dict], list[dict]]:
-    inventory, members = build_inventory(raw, tables, rows, body, structure)
+                  model: str, refresh: bool, pdf: Path | None = None) -> tuple[list[dict], list[dict]]:
+    captions = native_caption_candidates(pdf, raw["state"]["layout"]) if pdf is not None else {}
+    inventory, members = build_inventory(raw, tables, rows, body, structure,
+                                         native_captions=captions)
     encoded = json.dumps(inventory, ensure_ascii=False, separators=(",", ":"))
     state = {"inventory_sha256": hashlib.sha256(encoded.encode()).hexdigest(),
              "prompt_sha256": hashlib.sha256(SCOPE_PROMPT.encode()).hexdigest(),
